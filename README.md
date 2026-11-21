@@ -31,7 +31,7 @@ index.html            a página: monta os stories a partir de _data
 404.html              página de "não encontrado" e links curtos /p/apelido
 _layouts/redirect.html  modelo dos links curtos das redes
 assets/img/           fotos (as que você sobe pelo editor vão para cá)
-assets/brand/         logo, padrão de azulejo, ícones, imagem de compartilhamento
+assets/brand/         símbolo "T", ícones e imagem de compartilhamento
 assets/fonts/         fontes TikTok Sans e Roboto
 CNAME                 liga o GitHub Pages ao domínio tonypinheiro.com (não apague)
 ```
