@@ -1,25 +1,32 @@
+---
+# Esta página é montada pelo Jekyll (GitHub Pages) com o conteúdo de _data/.
+# Para editar textos, fotos e stories, use o editor (app.pagescms.org) ou os arquivos em _data/.
+layout: null
+---
+{%- assign cfg = site.data.config -%}
+{%- assign redes = cfg.redes -%}
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>document.documentElement.classList.add('js')</script>
-  <title>Tony Pinheiro | Site oficial</title>
-  <meta name="description" content="Lives de games, biologia e resenha. Entre no canal do Tony Pinheiro no WhatsApp e siga no Instagram, TikTok, Twitch e Kick.">
+  <title>{{ cfg.nome | escape }} | Site oficial</title>
+  <meta name="description" content="Lives de games, biologia e resenha. Entre no canal do {{ cfg.nome | escape }} no WhatsApp e siga no Instagram, TikTok, Twitch e Kick.">
   <link rel="canonical" href="https://tonypinheiro.com/">
   <meta name="theme-color" content="#2541B2">
 
   <!-- Prévia ao compartilhar no WhatsApp, Instagram, X etc. -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="Tony Pinheiro">
-  <meta property="og:title" content="Tony Pinheiro">
+  <meta property="og:site_name" content="{{ cfg.nome | escape }}">
+  <meta property="og:title" content="{{ cfg.nome | escape }}">
   <meta property="og:description" content="Entra no meu canal do WhatsApp e me acompanha nas lives.">
   <meta property="og:url" content="https://tonypinheiro.com/">
   <meta property="og:image" content="https://tonypinheiro.com/assets/brand/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tony Pinheiro: lives, games e resenha">
+  <meta property="og:image:alt" content="{{ cfg.nome | escape }}: lives, games e resenha">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -27,37 +34,31 @@
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Tony Pinheiro",
+    "name": {{ cfg.nome | jsonify }},
     "url": "https://tonypinheiro.com/",
     "image": "https://tonypinheiro.com/assets/img/capa.webp",
-    "sameAs": [
-      "https://www.instagram.com/tonypinheiro20/",
-      "https://www.tiktok.com/@tonypinheiro20",
-      "https://www.twitch.tv/tonypinheiro",
-      "https://kick.com/tonypinheiro20",
-      "https://whatsapp.com/channel/0029Vb9ZGrFIt5rmnAbMSN3p"
-    ]
+    "sameAs": [{% assign primeiro = true %}{% for r in redes %}{% if r[1] and r[1] != "" %}{% unless primeiro %}, {% endunless %}{{ r[1] | jsonify }}{% assign primeiro = false %}{% endif %}{% endfor %}]
   }
   </script>
 
   <style>
     @font-face {
       font-family: "Anybody";
-      src: url(assets/fonts/anybody.woff2) format("woff2");
+      src: url(/assets/fonts/anybody.woff2) format("woff2");
       font-weight: 100 900;
       font-stretch: 50% 150%;
       font-display: swap;
     }
     @font-face {
       font-family: "Figtree";
-      src: url(assets/fonts/figtree.woff2) format("woff2");
+      src: url(/assets/fonts/figtree.woff2) format("woff2");
       font-weight: 300 900;
       font-display: swap;
     }
@@ -101,7 +102,7 @@
       place-items: center;
       background:
         linear-gradient(rgba(242, 245, 251, .9), rgba(242, 245, 251, .9)),
-        url(assets/brand/azulejo-claro.svg) 0 0 / 120px;
+        url(/assets/brand/azulejo-claro.svg) 0 0 / 120px;
     }
     .moldura { position: relative; }
 
@@ -236,7 +237,7 @@
     .cta-fixo b { display: block; font-size: 17px; font-weight: 800; line-height: 1.2; }
     .cta-fixo small { display: block; font-size: 13.5px; opacity: .78; }
 
-    /* ---------- Cena 1: capa ---------- */
+    /* ---------- Capa ---------- */
     .cena-capa { background: var(--louca); color: var(--noite); }
     .arco-area { flex: 1; min-height: 0; display: grid; place-items: center; padding-bottom: 18px; }
     .arco {
@@ -245,7 +246,7 @@
       aspect-ratio: 4 / 5;
       padding: 9px;
       border-radius: 50% 50% 26px 26px / 40% 40% 26px 26px;
-      background: var(--cobalto) url(assets/brand/azulejo-escuro.svg) 0 0 / 46px;
+      background: var(--cobalto) url(/assets/brand/azulejo-escuro.svg) 0 0 / 46px;
     }
     .arco img {
       width: 100%; height: 100%;
@@ -262,9 +263,9 @@
       color: var(--cinza);
     }
 
-    /* ---------- Cena 2: WhatsApp ---------- */
-    .cena-whats {
-      background: var(--cobalto) url(assets/brand/azulejo-escuro.svg) 0 0 / 72px;
+    /* ---------- Texto em destaque (fundo azul) ---------- */
+    .cena-destaque {
+      background: var(--cobalto) url(/assets/brand/azulejo-escuro.svg) 0 0 / 72px;
       color: var(--louca);
       justify-content: center;
       padding-bottom: calc(var(--base-segura) + 40px);
@@ -291,7 +292,7 @@
     }
     .btn-principal .icone { font-size: 24px; }
 
-    /* ---------- Cena 3: lives ---------- */
+    /* ---------- Lives ---------- */
     .plataformas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .plataforma {
       display: inline-flex; align-items: center; gap: 8px;
@@ -308,7 +309,7 @@
     .plataforma .icone { font-size: 19px; }
     .plataforma:hover { background: rgba(242, 245, 251, .24); }
 
-    /* ---------- Cena 5: todos os links ---------- */
+    /* ---------- Tela final: todos os links ---------- */
     .cena-links {
       background: var(--louca);
       color: var(--noite);
@@ -320,7 +321,7 @@
       flex: none;
       height: calc(var(--topo-seguro) + 122px);
       margin: 0 -22px;
-      background: var(--cobalto) url(assets/brand/azulejo-escuro.svg) 0 0 / 56px;
+      background: var(--cobalto) url(/assets/brand/azulejo-escuro.svg) 0 0 / 56px;
     }
     .links-cabeca { display: flex; align-items: flex-end; gap: 14px; margin-top: -36px; }
     .links-cabeca img {
@@ -366,6 +367,77 @@
     .btn .icone { font-size: 18px; }
     .btn:hover { border-color: var(--cobalto); }
     .rodape { margin-top: 22px; font-size: 13px; color: var(--cinza); }
+
+
+    /* ---------- Agenda das lives ---------- */
+    .agenda {
+      margin-top: 16px;
+      padding: 12px 14px;
+      max-width: 330px;
+      border-radius: 16px;
+      background: rgba(13, 20, 51, .5);
+      border: 1px solid rgba(242, 245, 251, .22);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .status { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--sol); }
+    .status i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex: none; }
+    .status.ao-vivo { color: #FF8A78; }
+    .status.ao-vivo i { background: var(--brasa); box-shadow: 0 0 0 4px rgba(240, 68, 46, .3); }
+    .agenda b { display: block; margin-top: 4px; font-size: 17px; font-weight: 800; }
+    .agenda small { display: block; font-size: 13px; opacity: .75; }
+
+    /* ---------- Produto (link de afiliado) ---------- */
+    .cena-produto {
+      background: var(--louca);
+      color: var(--noite);
+      justify-content: flex-start;
+      padding-bottom: calc(var(--base-segura) + 26px);
+    }
+    .selo-publi {
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--noite); color: var(--louca);
+      font-size: 13px; font-weight: 700;
+    }
+    .produto-foto {
+      position: relative;
+      flex: 1;
+      min-height: 150px;
+      margin: 14px 0 18px;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 0 0 1px rgba(13, 20, 51, .06), 0 24px 40px -26px rgba(37, 65, 178, .55);
+    }
+    .produto-foto img {
+      position: absolute;
+      inset: 14px;
+      width: calc(100% - 28px);
+      height: calc(100% - 28px);
+      object-fit: contain;
+      border-radius: 14px;
+    }
+    .produto-foto .loja {
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      font-family: var(--display); font-stretch: 62%; font-weight: 850;
+      font-size: 2.4rem; color: var(--cobalto);
+    }
+    .cena-produto .titulo-2 { color: var(--cobalto); font-size: clamp(1.9rem, 9.5cqw, 3.4rem); }
+    .cena-produto .texto { margin-top: 10px; }
+    .cena-produto .btn-principal { margin-top: 18px; }
+    .aviso-afiliado { margin-top: 10px; font-size: 12.5px; line-height: 1.4; color: var(--cinza); }
+
+    /* Tela de links: agenda, contato e indicações */
+    .agenda-links { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14.5px; font-weight: 700; color: var(--cobalto); }
+    .agenda-links i { width: 8px; height: 8px; border-radius: 50%; background: var(--cobalto); flex: none; }
+    .agenda-links.ao-vivo { color: var(--brasa); }
+    .agenda-links.ao-vivo i { background: var(--brasa); }
+    .secao { margin-top: 26px; font-size: 15px; font-weight: 800; }
+    .lista .produto .ico { background: #fff; border: 1px solid rgba(13, 20, 51, .1); overflow: hidden; }
+    .lista .produto .ico img { width: 100%; height: 100%; object-fit: cover; }
+    .cena-links .aviso-afiliado { margin-top: 12px; }
 
     .aviso {
       position: absolute;
@@ -458,10 +530,10 @@
     @media (prefers-reduced-motion: reduce) {
       .js .cena, .js .cena.ativa, .js .cta-fixo, .aviso { transition: none; }
     }
-  </style>
+    </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <!-- Ícones das marcas: Simple Icons (CC0) -->
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
@@ -476,22 +548,23 @@
     <symbol id="i-esq" viewBox="0 0 24 24"><path class="icone-linha" d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
     <symbol id="i-dir" viewBox="0 0 24 24"><path class="icone-linha" d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
     <symbol id="i-repetir" viewBox="0 0 24 24"><g class="icone-linha"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></g></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><g class="icone-linha"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></g></symbol>
+    <symbol id="i-sacola" viewBox="0 0 24 24"><g class="icone-linha"><path d="M5 8h14l-1 12.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20.5Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></g></symbol>
+    <symbol id="i-email" viewBox="0 0 24 24"><g class="icone-linha"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></symbol>
   </svg>
 
   <div class="palco">
     <div class="moldura">
       <button class="nav-lado nav-ant" type="button" aria-label="Story anterior"><svg class="icone"><use href="#i-esq"/></svg></button>
 
-      <main class="story" id="story" data-tema="claro" aria-label="Stories do Tony Pinheiro">
+      <main class="story" id="story" data-tema="escuro" aria-label="Stories de {{ cfg.nome | escape }}">
 
         <div class="topo">
-          <ol class="barras" aria-hidden="true">
-            <li><span></span></li><li><span></span></li><li><span></span></li><li><span></span></li><li><span></span></li>
-          </ol>
+          <ol class="barras" aria-hidden="true"></ol>
           <div class="perfil">
-            <img src="assets/brand/logo.svg" alt="" width="36" height="36">
+            <img src="/assets/brand/logo.svg" alt="" width="36" height="36">
             <div>
-              <b>Tony Pinheiro</b>
+              <b>{{ cfg.nome | escape }}</b>
               <span>Site oficial</span>
             </div>
             <div class="acoes">
@@ -509,96 +582,24 @@
           </div>
         </div>
 
-        <!-- 1. Capa -->
-        <section class="cena cena-capa ativa" id="inicio" data-tema="claro" data-dur="6" aria-label="Início, 1 de 5">
-          <div class="arco-area">
-            <div class="arco">
-              <img src="assets/img/capa.webp" alt="Foto do Tony Pinheiro" width="720" height="791" fetchpriority="high">
-            </div>
-          </div>
-          <h1 class="titulo">Tony Pinheiro</h1>
-          <p class="texto">Lives de games, biologia e muita resenha. Tudo o que eu faço, num lugar só.</p>
-          <p class="dica"><svg class="icone"><use href="#i-dir"/></svg> Toque na tela para ver mais</p>
-        </section>
+        <!-- Sem JavaScript, quem chega vê pelo menos a lista de links -->
+        <noscript>
+          <section class="cena cena-links">
+            <div class="faixa"></div>
+            <h1 class="titulo titulo-2" style="margin-top:22px">{{ cfg.nome | escape }}</h1>
+            <p class="texto">{{ cfg.frase | escape }}</p>
+            <ul class="lista">
+              {%- if redes.whatsapp and redes.whatsapp != "" %}
+              <li class="destaque"><a href="{{ redes.whatsapp | escape }}"><span class="ico"><svg class="icone"><use href="#i-whatsapp"/></svg></span><span><b>Meu WhatsApp</b><small>Canal com os avisos de live</small></span></a></li>
+              {%- endif %}
+              {%- for r in redes %}{% if r[0] != "whatsapp" and r[1] and r[1] != "" %}
+              <li class="linha"><a href="{{ r[1] | escape }}"><span class="ico"><svg class="icone"><use href="#i-{{ r[0] }}"/></svg></span><span><b>{{ r[0] | capitalize }}</b><small>{{ r[1] | escape }}</small></span></a></li>
+              {%- endif %}{% endfor %}
+            </ul>
+          </section>
+        </noscript>
 
-        <!-- 2. Canal do WhatsApp -->
-        <section class="cena cena-whats" id="whatsapp" data-tema="escuro" data-dur="9" data-sem-cta aria-label="Canal do WhatsApp, 2 de 5">
-          <div class="selo-whats"><svg class="icone"><use href="#i-whatsapp"/></svg></div>
-          <h2 class="titulo titulo-2">Quer saber quando a live começa?</h2>
-          <p class="texto">No meu canal do WhatsApp eu aviso antes de entrar ao vivo e conto as novidades primeiro.</p>
-          <p class="nota">Seguir é privado: seu número não aparece para os outros seguidores.</p>
-          <a class="btn-principal" href="https://whatsapp.com/channel/0029Vb9ZGrFIt5rmnAbMSN3p" target="_blank" rel="noopener">
-            <svg class="icone"><use href="#i-whatsapp"/></svg> Entrar no canal
-          </a>
-        </section>
-
-        <!-- 3. Lives -->
-        <section class="cena cena-foto" id="lives" data-tema="escuro" data-dur="8" aria-label="Lives, 3 de 5">
-          <img class="fundo" src="assets/img/live.webp" alt="" width="900" height="1600" loading="lazy">
-          <h2 class="titulo titulo-2">Bora pra live?</h2>
-          <p class="texto">É jogo, papo com o chat e resenha do começo ao fim. Escolhe onde assistir:</p>
-          <div class="plataformas">
-            <a class="plataforma" href="https://www.twitch.tv/tonypinheiro" target="_blank" rel="noopener"><svg class="icone"><use href="#i-twitch"/></svg>Twitch</a>
-            <a class="plataforma" href="https://kick.com/tonypinheiro20" target="_blank" rel="noopener"><svg class="icone"><use href="#i-kick"/></svg>Kick</a>
-            <a class="plataforma" href="https://www.tiktok.com/@tonypinheiro20" target="_blank" rel="noopener"><svg class="icone"><use href="#i-tiktok"/></svg>TikTok</a>
-          </div>
-        </section>
-
-        <!-- 4. Sobre -->
-        <section class="cena cena-foto" id="sobre" data-tema="escuro" data-dur="8" aria-label="Sobre mim, 4 de 5">
-          <img class="fundo" src="assets/img/sobre.webp" alt="" width="900" height="1600" loading="lazy">
-          <h2 class="titulo titulo-2">Prazer, Tony</h2>
-          <p class="texto">Sou do Maranhão, formado pelo IFMA e sigo estudando. Nas lives o assunto é game; no TikTok também rola biologia explicada sem complicação.</p>
-        </section>
-
-        <!-- 5. Todos os links -->
-        <section class="cena cena-links" id="links" data-tema="escuro" data-final data-sem-cta aria-label="Todos os links, 5 de 5">
-          <div class="faixa"></div>
-          <div class="links-cabeca">
-            <img src="assets/brand/logo.svg" alt="" width="78" height="78">
-          </div>
-          <h2 class="titulo titulo-2" style="margin-top:14px">Tony Pinheiro</h2>
-          <p class="texto">Escolhe onde me acompanhar.</p>
-          <ul class="lista">
-            <li class="destaque">
-              <a href="https://whatsapp.com/channel/0029Vb9ZGrFIt5rmnAbMSN3p" target="_blank" rel="noopener">
-                <span class="ico"><svg class="icone"><use href="#i-whatsapp"/></svg></span>
-                <span><b>Meu WhatsApp</b><small>Canal com os avisos de live</small></span>
-              </a>
-            </li>
-            <li class="linha">
-              <a href="https://www.instagram.com/tonypinheiro20/" target="_blank" rel="noopener">
-                <span class="ico"><svg class="icone"><use href="#i-instagram"/></svg></span>
-                <span><b>Instagram</b><small>@tonypinheiro20</small></span>
-              </a>
-            </li>
-            <li class="linha">
-              <a href="https://www.tiktok.com/@tonypinheiro20" target="_blank" rel="noopener">
-                <span class="ico"><svg class="icone"><use href="#i-tiktok"/></svg></span>
-                <span><b>TikTok</b><small>@tonypinheiro20</small></span>
-              </a>
-            </li>
-            <li class="linha">
-              <a href="https://www.twitch.tv/tonypinheiro" target="_blank" rel="noopener">
-                <span class="ico"><svg class="icone"><use href="#i-twitch"/></svg></span>
-                <span><b>Twitch</b><small>twitch.tv/tonypinheiro</small></span>
-              </a>
-            </li>
-            <li class="linha">
-              <a href="https://kick.com/tonypinheiro20" target="_blank" rel="noopener">
-                <span class="ico"><svg class="icone"><use href="#i-kick"/></svg></span>
-                <span><b>Kick</b><small>kick.com/tonypinheiro20</small></span>
-              </a>
-            </li>
-          </ul>
-          <div class="botoes">
-            <button class="btn" type="button" data-compartilhar><svg class="icone"><use href="#i-compartilhar"/></svg>Compartilhar</button>
-            <button class="btn" type="button" data-ir="inicio"><svg class="icone"><use href="#i-repetir"/></svg>Ver de novo</button>
-          </div>
-          <p class="rodape">© 2026 Tony Pinheiro</p>
-        </section>
-
-        <a class="cta-fixo" href="https://whatsapp.com/channel/0029Vb9ZGrFIt5rmnAbMSN3p" target="_blank" rel="noopener">
+        <a class="cta-fixo" href="{{ redes.whatsapp | escape }}" target="_blank" rel="noopener" data-umami-event="whatsapp" data-umami-event-local="fixo">
           <span class="ico"><svg class="icone"><use href="#i-whatsapp"/></svg></span>
           <span><b>Meu WhatsApp</b><small>Canal com os avisos de live</small></span>
         </a>
@@ -610,19 +611,296 @@
     </div>
   </div>
 
+  <!-- Conteúdo do site, gerado a partir de _data/config.yml e _data/stories.yml -->
+  <script id="dados" type="application/json">{"config": {{ site.data.config | jsonify | replace: "</", "<\/" }}, "stories": {{ site.data.stories.stories | jsonify | replace: "</", "<\/" }}}</script>
+
   <script>
   (() => {
+    /* ================= 1. Conteúdo (vem de _data/config.yml e _data/stories.yml) ================= */
+    let dados = {};
+    try { dados = JSON.parse(document.getElementById('dados').textContent) || {}; } catch (e) { dados = {}; }
+    const cfg = dados.config || {};
+    const redes = cfg.redes || {};
+    const nome = temTexto(cfg.nome) ? String(cfg.nome).trim() : 'Tony Pinheiro';
+
+    function temTexto(v) { return v !== null && v !== undefined && String(v).trim() !== ''; }
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    const txt = (v) => esc(String(v ?? '').trim()).replace(/\n/g, '<br>');
+    const link = (u) => { u = String(u ?? '').trim(); return /^https?:\/\/\S+$/i.test(u) ? u : ''; };
+    const imagem = (u) => {
+      u = String(u ?? '').trim();
+      if (!u) return '';
+      return /^https?:\/\//i.test(u) || u.startsWith('/') ? u : '/' + u;
+    };
+    const icone = (id) => `<svg class="icone" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+    const fora = 'target="_blank" rel="noopener"';
+    const slug = (v) => String(v ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+
+    /* Lojas: o site reconhece pelo endereço do link */
+    const AVISO_AFILIADO = 'Link de afiliado: posso ganhar uma comissão se você comprar por ele.';
+    const LOJAS = [
+      { re: /(^|\.)amazon\.com(\.br)?$|^amzn\.to$|^a\.co$/, nome: 'Amazon', botao: 'Ver na Amazon',
+        aviso: 'Como um Associado Amazon, ganho com compras qualificadas.' },
+      { re: /(^|\.)shopee\.com\.br$|^shope\.ee$/, nome: 'Shopee', botao: 'Ver na Shopee' },
+      { re: /(^|\.)mercadolivre\.com(\.br)?$|(^|\.)mercadolibre\.com$|^meli\.la$/, nome: 'Mercado Livre', botao: 'Ver no Mercado Livre' },
+      { re: /(^|\.)(magazineluiza|magazinevoce)\.com\.br$|(^|\.)magalu\.com(\.br)?$/, nome: 'Magalu', botao: 'Ver na Magalu' },
+      { re: /(^|\.)aliexpress\.com$|(^|\.)aliexpress\.us$/, nome: 'AliExpress', botao: 'Ver no AliExpress' },
+    ];
+    function loja(u) {
+      let host = '';
+      try { host = new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch (e) { /* link inválido */ }
+      return LOJAS.find((l) => l.re.test(host)) || { nome: 'Loja', botao: 'Ver o produto' };
+    }
+
+    /* Agenda das lives, sempre no horário de Brasília */
+    const DIAS = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
+    const NOMES = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+    const maiuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    function agenda() {
+      const l = cfg.lives || {};
+      const naSemana = (d) => (d + 6) % 7; // segunda = 0 ... domingo = 6
+      const dias = [...new Set((Array.isArray(l.dias) ? l.dias : [])
+        .map((d) => DIAS.indexOf(slug(d))).filter((i) => i >= 0))]
+        .sort((a, b) => naSemana(a) - naSemana(b));
+      const m = /^(\d{1,2}):(\d{2})$/.exec(String(l.horario ?? '').trim());
+      if (!dias.length || !m) return null;
+      const inicio = Number(m[1]) * 60 + Number(m[2]);
+      const duracao = Math.max(0.5, parseFloat(l.duracao) || 2) * 60;
+      const hora = m[2] === '00' ? `${Number(m[1])}h` : `${Number(m[1])}h${m[2]}`;
+
+      let diasTexto;
+      const seguidos = dias.every((d, i) => i === 0 || naSemana(d) === naSemana(dias[i - 1]) + 1);
+      if (dias.length === 7) diasTexto = 'Todos os dias';
+      else if (dias.length >= 3 && seguidos) diasTexto = `${maiuscula(NOMES[dias[0]])} a ${NOMES[dias[dias.length - 1]]}`;
+      else {
+        const n = dias.map((d) => NOMES[d]);
+        diasTexto = maiuscula(n.length > 1 ? n.slice(0, -1).join(', ') + ' e ' + n[n.length - 1] : n[0]);
+      }
+
+      let hoje = 0, agora = 0;
+      try {
+        const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+        }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+        hoje = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+        agora = (Number(p.hour) % 24) * 60 + Number(p.minute);
+      } catch (e) { const d = new Date(); hoje = d.getDay(); agora = d.getHours() * 60 + d.getMinutes(); }
+      const ontem = (hoje + 6) % 7;
+
+      let status = '', aoVivo = false;
+      if ((dias.includes(hoje) && agora >= inicio && agora < inicio + duracao) ||
+          (dias.includes(ontem) && inicio + duracao > 1440 && agora < inicio + duracao - 1440)) {
+        status = 'Agora é horário de live'; aoVivo = true;
+      } else if (dias.includes(hoje) && agora < inicio) {
+        status = `Hoje tem live às ${hora}`;
+      } else {
+        for (let k = 1; k <= 7; k++) {
+          const d = (hoje + k) % 7;
+          if (dias.includes(d)) { status = k === 1 ? `Próxima live: amanhã, às ${hora}` : `Próxima live: ${NOMES[d]}, às ${hora}`; break; }
+        }
+      }
+      return { resumo: `${diasTexto}, às ${hora}`, status, aoVivo };
+    }
+
+    /* ================= 2. Montagem de cada tipo de story ================= */
+    const evento = (nomeEvento, local, extra = '') =>
+      `data-umami-event="${esc(nomeEvento)}" data-umami-event-local="${local}"${extra}`;
+
+    function cenaCapa() {
+      const foto = imagem(cfg.foto);
+      return {
+        id: 'inicio', classe: 'cena-capa', tema: 'claro', dur: 6, rotulo: 'Início',
+        html: `
+          <div class="arco-area"><div class="arco">${foto ? `<img src="${esc(foto)}" alt="Foto de ${esc(nome)}" fetchpriority="high">` : ''}</div></div>
+          <h1 class="titulo">${esc(nome)}</h1>
+          ${temTexto(cfg.frase) ? `<p class="texto">${txt(cfg.frase)}</p>` : ''}
+          <p class="dica">${icone('dir')} Toque na tela para ver mais</p>`,
+      };
+    }
+
+    function cenaDestaque(s) {
+      const proprio = link(s.botao_link);
+      const destino = proprio || link(redes.whatsapp);
+      const whats = !proprio;
+      const rotulo = temTexto(s.botao_texto) ? s.botao_texto : (whats ? 'Entrar no canal' : 'Abrir');
+      return {
+        id: whats ? 'whatsapp' : slug(s.titulo), classe: 'cena-destaque', tema: 'escuro', dur: 9,
+        semCta: Boolean(destino), rotulo: s.titulo,
+        html: `
+          ${whats && destino ? `<div class="selo-whats">${icone('whatsapp')}</div>` : ''}
+          ${temTexto(s.titulo) ? `<h2 class="titulo titulo-2">${esc(s.titulo)}</h2>` : ''}
+          ${temTexto(s.texto) ? `<p class="texto">${txt(s.texto)}</p>` : ''}
+          ${temTexto(s.nota) ? `<p class="nota">${txt(s.nota)}</p>` : ''}
+          ${destino ? `<a class="btn-principal" href="${esc(destino)}" ${fora} ${evento(whats ? 'whatsapp' : 'botao', 'story')}>${icone(whats ? 'whatsapp' : 'link')} ${esc(rotulo)}</a>` : ''}`,
+      };
+    }
+
+    function cenaFoto(s) {
+      const foto = imagem(s.foto);
+      const destino = link(s.botao_link);
+      return {
+        id: slug(s.titulo) || 'foto', classe: foto ? 'cena-foto' : 'cena-destaque', tema: 'escuro', dur: 7,
+        semCta: Boolean(destino), rotulo: s.titulo,
+        html: `
+          ${foto ? `<img class="fundo" src="${esc(foto)}" alt="" loading="lazy">` : ''}
+          ${temTexto(s.titulo) ? `<h2 class="titulo titulo-2">${esc(s.titulo)}</h2>` : ''}
+          ${temTexto(s.texto) ? `<p class="texto">${txt(s.texto)}</p>` : ''}
+          ${destino ? `<a class="btn-principal" href="${esc(destino)}" ${fora} ${evento('botao', 'story')}>${icone('link')} ${esc(temTexto(s.botao_texto) ? s.botao_texto : 'Abrir')}</a>` : ''}`,
+      };
+    }
+
+    function cenaLives(s) {
+      const foto = imagem(s.foto);
+      const ag = agenda();
+      const plataformas = [['twitch', 'Twitch'], ['kick', 'Kick'], ['tiktok', 'TikTok']].filter(([k]) => link(redes[k]));
+      return {
+        id: 'lives', classe: foto ? 'cena-foto' : 'cena-destaque', tema: 'escuro', dur: 9, rotulo: s.titulo || 'Lives',
+        html: `
+          ${foto ? `<img class="fundo" src="${esc(foto)}" alt="" loading="lazy">` : ''}
+          <h2 class="titulo titulo-2">${esc(temTexto(s.titulo) ? s.titulo : 'Bora pra live?')}</h2>
+          ${temTexto(s.texto) ? `<p class="texto">${txt(s.texto)}</p>` : ''}
+          ${ag ? `<div class="agenda">
+            <p class="status${ag.aoVivo ? ' ao-vivo' : ''}"><i></i>${esc(ag.status)}</p>
+            <b>${esc(ag.resumo)}</b><small>Horário de Brasília</small>
+          </div>` : ''}
+          ${plataformas.length ? `<div class="plataformas">${plataformas.map(([k, n]) =>
+            `<a class="plataforma" href="${esc(link(redes[k]))}" ${fora} ${evento(k, 'story')}>${icone(k)}${n}</a>`).join('')}</div>` : ''}`,
+      };
+    }
+
+    function cenaProduto(s, n) {
+      const destino = link(s.link);
+      if (!destino || !temTexto(s.nome)) return null;
+      const l = loja(destino);
+      const foto = imagem(s.foto);
+      const apelido = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(String(s.apelido ?? '')) ? s.apelido : '';
+      return {
+        id: apelido ? 'p-' + apelido : 'produto-' + n, classe: 'cena-produto', tema: 'claro', dur: 9,
+        semCta: true, rotulo: s.nome,
+        html: `
+          <p class="selo-publi">Publicidade</p>
+          <div class="produto-foto">${foto ? `<img src="${esc(foto)}" alt="${esc(s.nome)}" loading="lazy">` : `<span class="loja">${esc(l.nome)}</span>`}</div>
+          <h2 class="titulo titulo-2">${esc(s.nome)}</h2>
+          ${temTexto(s.texto) ? `<p class="texto">${txt(s.texto)}</p>` : ''}
+          <a class="btn-principal" href="${esc(destino)}" target="_blank" rel="sponsored noopener"
+             ${evento('produto', 'story', ` data-umami-event-nome="${esc(s.nome)}" data-umami-event-loja="${esc(l.nome)}"`)}>${icone('sacola')} ${esc(temTexto(s.botao_texto) ? s.botao_texto : l.botao)}</a>
+          <p class="aviso-afiliado">${esc(l.aviso || AVISO_AFILIADO)}</p>`,
+      };
+    }
+
+    function perfilDaRede(rede, u) {
+      try {
+        const url = new URL(u);
+        const parte = url.pathname.split('/').filter(Boolean)[0] || '';
+        if (!parte) return url.hostname.replace(/^www\./, '');
+        if (rede === 'instagram') return '@' + parte;
+        if (rede === 'tiktok') return parte.startsWith('@') ? parte : '@' + parte;
+        return url.hostname.replace(/^www\./, '') + '/' + parte;
+      } catch (e) { return ''; }
+    }
+
+    function cenaLinks(produtos) {
+      const ag = agenda();
+      const whats = link(redes.whatsapp);
+      const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(cfg.email ?? '').trim()) ? String(cfg.email).trim() : '';
+      const linha = (rede, rotulo) => {
+        const u = link(redes[rede]);
+        return u ? `<li class="linha"><a href="${esc(u)}" ${fora} ${evento(rede, 'links')}>
+          <span class="ico">${icone(rede)}</span><span><b>${rotulo}</b><small>${esc(perfilDaRede(rede, u))}</small></span></a></li>` : '';
+      };
+      const temAmazon = produtos.some((p) => loja(p.link).nome === 'Amazon');
+      const temOutras = produtos.some((p) => loja(p.link).nome !== 'Amazon');
+      return {
+        id: 'links', classe: 'cena-links', tema: 'escuro', dur: 0, final: true, semCta: true, rotulo: 'Todos os links',
+        html: `
+          <div class="faixa"></div>
+          <div class="links-cabeca"><img src="/assets/brand/logo.svg" alt="" width="78" height="78"></div>
+          <h2 class="titulo titulo-2" style="margin-top:14px">${esc(nome)}</h2>
+          <p class="texto">Escolhe onde me acompanhar.</p>
+          ${ag ? `<p class="agenda-links${ag.aoVivo ? ' ao-vivo' : ''}"><i></i>Lives: ${esc(ag.resumo.charAt(0).toLowerCase() + ag.resumo.slice(1))}</p>` : ''}
+          <ul class="lista">
+            ${whats ? `<li class="destaque"><a href="${esc(whats)}" ${fora} ${evento('whatsapp', 'links')}>
+              <span class="ico">${icone('whatsapp')}</span><span><b>Meu WhatsApp</b><small>Canal com os avisos de live</small></span></a></li>` : ''}
+            ${linha('instagram', 'Instagram')}${linha('tiktok', 'TikTok')}${linha('twitch', 'Twitch')}${linha('kick', 'Kick')}
+            ${email ? `<li class="linha"><a href="mailto:${esc(email)}" ${evento('email', 'links')}>
+              <span class="ico">${icone('email')}</span><span><b>Parcerias e publis</b><small>${esc(email)}</small></span></a></li>` : ''}
+          </ul>
+          ${produtos.length ? `
+            <h3 class="secao">Minhas indicações</h3>
+            <ul class="lista">${produtos.map((p) => {
+              const l = loja(p.link), foto = imagem(p.foto);
+              return `<li class="linha produto"><a href="${esc(link(p.link))}" target="_blank" rel="sponsored noopener"
+                ${evento('produto', 'links', ` data-umami-event-nome="${esc(p.nome)}" data-umami-event-loja="${esc(l.nome)}"`)}>
+                <span class="ico">${foto ? `<img src="${esc(foto)}" alt="" loading="lazy">` : icone('sacola')}</span>
+                <span><b>${esc(p.nome)}</b><small>${esc(l.nome)}</small></span></a></li>`;
+            }).join('')}</ul>
+            <p class="aviso-afiliado">${[temOutras ? AVISO_AFILIADO.replace('Link de afiliado', 'Links de afiliado').replace('ele.', 'eles.') : '', temAmazon ? LOJAS[0].aviso : ''].filter(Boolean).join(' ')}</p>` : ''}
+          <div class="botoes">
+            <button class="btn" type="button" data-compartilhar>${icone('compartilhar')}Compartilhar</button>
+            <button class="btn" type="button" data-ir="inicio">${icone('repetir')}Ver de novo</button>
+          </div>
+          <p class="rodape">© ${new Date().getFullYear()} ${esc(nome)}</p>`,
+      };
+    }
+
+    /* Monta a lista final: capa + stories do meio + tela de links */
+    const meio = (Array.isArray(dados.stories) ? dados.stories : [])
+      .filter((s) => s && typeof s === 'object' && s.mostrar !== false && String(s.mostrar) !== 'false');
+    const produtosAtivos = [];
+    const cenasDados = [cenaCapa()];
+    meio.forEach((s, i) => {
+      let c = null;
+      if (s.tipo === 'destaque') c = cenaDestaque(s);
+      else if (s.tipo === 'foto') c = cenaFoto(s);
+      else if (s.tipo === 'lives') c = cenaLives(s);
+      else if (s.tipo === 'produto') { c = cenaProduto(s, i + 1); if (c) produtosAtivos.push(s); }
+      if (c) cenasDados.push(c);
+    });
+    cenasDados.push(cenaLinks(produtosAtivos));
+
+    const usados = new Set();
+    cenasDados.forEach((c, i) => {
+      let id = c.id || 'story-' + (i + 1), n = 2;
+      while (usados.has(id)) id = `${c.id}-${n++}`;
+      usados.add(id); c.id = id;
+    });
+
     const story = document.getElementById('story');
+    const cta = story.querySelector('.cta-fixo');
+    const total = cenasDados.length;
+    story.querySelector('.barras').innerHTML = cenasDados.map(() => '<li><span></span></li>').join('');
+    cta.insertAdjacentHTML('beforebegin', cenasDados.map((c, i) => `
+      <section class="cena ${c.classe}" id="${esc(c.id)}" data-tema="${c.tema}" data-dur="${c.dur}"
+        ${c.semCta ? 'data-sem-cta' : ''} ${c.final ? 'data-final' : ''}
+        aria-label="${esc(temTexto(c.rotulo) ? c.rotulo : 'Story')}, ${i + 1} de ${total}">${c.html}</section>`).join(''));
+
+    if (link(redes.whatsapp)) cta.href = link(redes.whatsapp);
+    else cta.remove();
+    story.querySelectorAll('.perfil b').forEach((b) => { b.textContent = nome; });
+
+    /* Contador de visitas (Umami): só liga se o ID estiver preenchido */
+    const umami = String(cfg.umami ?? '').trim();
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(umami)) {
+      const s = document.createElement('script');
+      s.defer = true;
+      s.src = 'https://cloud.umami.is/script.js';
+      s.dataset.websiteId = umami;
+      document.head.appendChild(s);
+    }
+
+    /* ================= 3. O player de stories ================= */
     const cenas = [...story.querySelectorAll('.cena')];
     const barras = [...story.querySelectorAll('.barras span')];
-    const cta = story.querySelector('.cta-fixo');
     const btnPausa = story.querySelector('.btn-pausa');
     const navAnt = document.querySelector('.nav-ant');
     const navProx = document.querySelector('.nav-prox');
     const avisoEl = story.querySelector('.aviso');
     const reduzMovimento = matchMedia('(prefers-reduced-motion: reduce)');
 
-    const pausas = new Set();   // motivos para o tempo parar: 'usuario', 'segurar', 'oculto'
+    const pausas = new Set(); // motivos para o tempo parar: 'usuario', 'segurar', 'oculto'
     let atual = 0, inicio = 0, decorrido = 0, quadro = 0;
 
     const duracao = () => (parseFloat(cenas[atual].dataset.dur) || 0) * 1000;
@@ -645,7 +923,7 @@
       story.dataset.cena = cena.id;
       const semCta = cena.hasAttribute('data-sem-cta');
       story.dataset.cta = semCta ? 'off' : 'on';
-      cta.inert = semCta;
+      if (cta.isConnected) cta.inert = semCta;
       if (!automatico()) barras[i].style.setProperty('--p', 1);
       if (cena.classList.contains('cena-links')) cena.scrollTop = 0;
 
@@ -662,7 +940,7 @@
 
     function passo(agora) {
       if (pausas.size) {
-        inicio = agora - decorrido;           // congela o progresso
+        inicio = agora - decorrido; // congela o progresso
       } else {
         decorrido = agora - inicio;
         const p = Math.min(1, decorrido / duracao());
@@ -716,10 +994,12 @@
     navProx.addEventListener('click', () => { marcarInteracao(); ir(atual + 1); });
     btnPausa.addEventListener('click', () => pausar('usuario', !pausas.has('usuario')));
 
-    document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => {
+    story.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-ir]');
+      if (!b) return;
       marcarInteracao();
       ir(cenas.findIndex((c) => c.id === b.dataset.ir));
-    }));
+    });
 
     document.addEventListener('visibilitychange', () => pausar('oculto', document.hidden));
 
@@ -731,29 +1011,29 @@
     }
 
     async function compartilhar() {
-      const dados = {
-        title: 'Tony Pinheiro',
+      const dadosCompartilhar = {
+        title: nome,
         text: 'Me acompanha nas lives e entra no meu canal do WhatsApp:',
-        url: 'https://tonypinheiro.com/'
+        url: location.origin + '/',
       };
       pausar('segurar', true);
       try {
         if (navigator.share) {
-          await navigator.share(dados);
+          await navigator.share(dadosCompartilhar);
         } else {
-          await navigator.clipboard.writeText(dados.url);
+          await navigator.clipboard.writeText(dadosCompartilhar.url);
           aviso('Link copiado');
         }
       } catch (erro) {
-        if (erro.name !== 'AbortError') aviso('Para compartilhar, copie o endereço: tonypinheiro.com');
+        if (erro.name !== 'AbortError') aviso('Para compartilhar, copie o endereço: ' + location.host);
       } finally {
         pausar('segurar', false);
       }
     }
-    document.querySelectorAll('[data-compartilhar]').forEach((b) => b.addEventListener('click', compartilhar));
+    story.addEventListener('click', (e) => { if (e.target.closest('[data-compartilhar]')) compartilhar(); });
 
-    // Endereços diretos: tonypinheiro.com/#whatsapp, /#lives, /#links...
-    const pelaHash = () => cenas.findIndex((c) => '#' + c.id === location.hash);
+    // Endereços diretos: tonypinheiro.com/#whatsapp, /#lives, /#links, /#p-apelido...
+    const pelaHash = () => cenas.findIndex((c) => '#' + c.id === decodeURIComponent(location.hash));
     addEventListener('hashchange', () => { const i = pelaHash(); if (i >= 0) ir(i, { atualizarEndereco: false }); });
     reduzMovimento.addEventListener?.('change', () => ir(atual, { atualizarEndereco: false }));
 

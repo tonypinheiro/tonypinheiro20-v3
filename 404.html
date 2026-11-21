@@ -1,3 +1,7 @@
+---
+# Página de "não encontrado". Também cuida dos links curtos de produto: tonypinheiro.com/p/apelido
+layout: null
+---
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -25,17 +29,41 @@
     .sol { background: #FFCB3D; }
     .borda { background: #fff; border: 1.5px solid rgba(13, 20, 51, .16); }
     a:focus-visible { outline: 3px solid #2541B2; outline-offset: 3px; }
+    .abrindo main { visibility: hidden; }
   </style>
 </head>
 <body>
+  <script>
+    if (/^\/p\/[^/]+\/?$/i.test(location.pathname)) document.documentElement.classList.add("abrindo");
+  </script>
   <main>
     <img src="/assets/brand/logo.svg" alt="Tony Pinheiro">
     <h1>Essa página não existe</h1>
     <p>O endereço pode ter sido digitado errado. Tudo o que importa está na página inicial.</p>
     <div class="botoes">
       <a class="sol" href="/">Ir para o início</a>
-      <a class="borda" href="https://whatsapp.com/channel/0029Vb9ZGrFIt5rmnAbMSN3p">Meu WhatsApp</a>
+      {%- if site.data.config.redes.whatsapp and site.data.config.redes.whatsapp != "" %}
+      <a class="borda" href="{{ site.data.config.redes.whatsapp | escape }}">Meu WhatsApp</a>
+      {%- endif %}
     </div>
   </main>
+
+  <script id="dados" type="application/json">{{ site.data.stories.stories | jsonify | replace: "</", "<\/" }}</script>
+  <script>
+    (() => {
+      // Link curto de produto: /p/apelido abre o link de afiliado cadastrado no editor
+      const m = /^\/p\/([^/]+)\/?$/i.exec(location.pathname);
+      if (!m) return;
+      let stories = [];
+      try { stories = JSON.parse(document.getElementById('dados').textContent) || []; } catch (e) { stories = []; }
+      const apelido = decodeURIComponent(m[1]).toLowerCase();
+      const p = stories.find((s) => s && s.tipo === 'produto' && String(s.apelido || '').toLowerCase() === apelido);
+      const destino = p && p.mostrar !== false && /^https?:\/\/\S+$/i.test(String(p.link || '').trim()) ? String(p.link).trim() : '';
+      if (destino) { location.replace(destino); return; }
+      document.querySelector('h1').textContent = 'Essa indicação saiu do ar';
+      document.querySelector('main p').textContent = 'O produto não está mais disponível por aqui. Veja as indicações atuais na página inicial.';
+      document.documentElement.classList.remove('abrindo');
+    })();
+  </script>
 </body>
 </html>

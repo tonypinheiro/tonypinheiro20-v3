@@ -1,0 +1,18 @@
+nome: Tony Pinheiro
+frase: Lives de games, biologia e muita resenha. Tudo o que eu faço, num lugar só.
+foto: /assets/img/capa.webp
+redes:
+  whatsapp: https://whatsapp.com/channel/0029Vb9ZGrFIt5rmnAbMSN3p
+  instagram: https://www.instagram.com/tonypinheiro20/
+  tiktok: https://www.tiktok.com/@tonypinheiro20
+  twitch: https://www.twitch.tv/tonypinheiro
+  kick: https://kick.com/tonypinheiro20
+email: ""
+lives:
+  dias:
+    - segunda
+    - terca
+    - quarta
+  horario: "22:00"
+  duracao: 2
+umami: ""

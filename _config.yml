@@ -1,0 +1,8 @@
+# Configuração do Jekyll (o GitHub Pages monta o site com ele).
+# O conteúdo do site fica em _data/config.yml e _data/stories.yml.
+title: Tony Pinheiro
+lang: pt-BR
+
+exclude:
+  - README.md
+  - .pages.yml

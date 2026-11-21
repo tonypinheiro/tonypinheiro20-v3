@@ -1,0 +1,213 @@
+# Configuração do editor visual (Pages CMS: https://app.pagescms.org)
+# Define os formulários para editar os stories e as configurações do site.
+
+media:
+  input: assets/img
+  output: /assets/img
+  categories: [image]
+  rename: safe
+
+content:
+  - name: stories
+    label: Stories
+    description: A capa e a tela final com todos os links são montadas sozinhas. Aqui ficam os stories do meio, na ordem em que aparecem. Arraste para mudar a ordem.
+    type: file
+    path: _data/stories.yml
+    format: yaml
+    fields:
+      - name: stories
+        label: Stories
+        type: block
+        blockKey: tipo
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{tipo}: {fields.titulo}{fields.nome}"
+        blocks:
+          - name: destaque
+            label: Texto em destaque (fundo azul)
+            description: "Sem link no botão, ele leva para o seu canal do WhatsApp."
+            fields:
+              - name: mostrar
+                label: Mostrar no site
+                type: boolean
+                default: true
+              - name: titulo
+                label: Título
+                type: string
+                required: true
+              - name: texto
+                label: Texto
+                type: text
+              - name: nota
+                label: Observação (letra menor)
+                type: string
+              - name: botao_texto
+                label: Texto do botão
+                type: string
+                description: "Exemplo: Entrar no canal"
+              - name: botao_link
+                label: Link do botão
+                type: string
+                description: Deixe vazio para usar o link do seu canal do WhatsApp.
+                pattern:
+                  regex: "^(https?://.+)?$"
+                  message: O link precisa começar com https://
+
+          - name: foto
+            label: Foto com texto
+            fields:
+              - name: mostrar
+                label: Mostrar no site
+                type: boolean
+                default: true
+              - name: foto
+                label: Foto (em pé, de preferência)
+                type: image
+                required: true
+                description: "Dica: mande a foto para você mesmo no WhatsApp e salve de lá. Ela fica leve e o site abre mais rápido."
+              - name: titulo
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+              - name: botao_texto
+                label: Texto do botão (opcional)
+                type: string
+              - name: botao_link
+                label: Link do botão (opcional)
+                type: string
+                pattern:
+                  regex: "^(https?://.+)?$"
+                  message: O link precisa começar com https://
+
+          - name: lives
+            label: Lives e agenda
+            description: Mostra a agenda e os botões da Twitch, Kick e TikTok. Dias e horário ficam em Configurações.
+            fields:
+              - name: mostrar
+                label: Mostrar no site
+                type: boolean
+                default: true
+              - name: foto
+                label: Foto de fundo
+                type: image
+              - name: titulo
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+
+          - name: produto
+            label: Produto (link de afiliado)
+            description: O site descobre a loja pelo link e coloca sozinho o aviso de publicidade e o texto do botão.
+            fields:
+              - name: mostrar
+                label: Mostrar no site
+                type: boolean
+                default: true
+              - name: link
+                label: Link de afiliado
+                type: string
+                required: true
+                description: Cole aqui o link que a Amazon, Shopee, Mercado Livre etc. gerou para você.
+                pattern:
+                  regex: "^https?://.+"
+                  message: O link precisa começar com https://
+              - name: foto
+                label: Foto do produto
+                type: image
+                required: true
+                description: De preferência uma foto sua com o produto.
+              - name: nome
+                label: Nome do produto
+                type: string
+                required: true
+              - name: texto
+                label: Por que você indica (opcional)
+                type: text
+              - name: botao_texto
+                label: Texto do botão (opcional)
+                type: string
+                description: Se ficar vazio, o site escreve sozinho, por exemplo "Ver na Shopee".
+              - name: apelido
+                label: Link curto (opcional)
+                type: string
+                description: "Ex.: headset vira tonypinheiro.com/p/headset, bom para falar na live. Só letras minúsculas, números e hífen."
+                pattern:
+                  regex: "^([a-z0-9]+(-[a-z0-9]+)*)?$"
+                  message: Use só letras minúsculas, números e hífen (sem espaço e sem acento).
+
+  - name: config
+    label: Configurações
+    type: file
+    path: _data/config.yml
+    format: yaml
+    fields:
+      - name: nome
+        label: Seu nome
+        type: string
+        required: true
+      - name: frase
+        label: Frase da capa
+        type: text
+      - name: foto
+        label: Foto da capa
+        type: image
+      - name: redes
+        label: Links das redes
+        description: Deixe vazio o que você não quiser mostrar.
+        type: object
+        fields:
+          - name: whatsapp
+            label: Canal do WhatsApp
+            type: string
+          - name: instagram
+            label: Instagram
+            type: string
+          - name: tiktok
+            label: TikTok
+            type: string
+          - name: twitch
+            label: Twitch
+            type: string
+          - name: kick
+            label: Kick
+            type: string
+      - name: email
+        label: E-mail para parcerias
+        type: string
+        description: Aparece na tela de links como "Parcerias e publis". Deixe vazio até o e-mail estar funcionando.
+      - name: lives
+        label: Agenda das lives
+        type: object
+        fields:
+          - name: dias
+            label: Dias
+            type: select
+            options:
+              multiple: true
+              values:
+                - { name: segunda, label: Segunda }
+                - { name: terca, label: Terça }
+                - { name: quarta, label: Quarta }
+                - { name: quinta, label: Quinta }
+                - { name: sexta, label: Sexta }
+                - { name: sabado, label: Sábado }
+                - { name: domingo, label: Domingo }
+          - name: horario
+            label: Horário de início (Brasília)
+            type: string
+            description: "Formato 24 horas, ex.: 22:00"
+            pattern:
+              regex: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              message: "Use o formato 22:00"
+          - name: duracao
+            label: Duração média (horas)
+            type: number
+      - name: umami
+        label: ID do contador de visitas (Umami)
+        type: string
+        description: Cole só o "Website ID" que o Umami mostra. Deixe vazio para desligar o contador.

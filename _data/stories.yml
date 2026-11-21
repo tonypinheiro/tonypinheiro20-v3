@@ -1,0 +1,20 @@
+stories:
+  - tipo: destaque
+    mostrar: true
+    titulo: Quer saber quando a live começa?
+    texto: No meu canal do WhatsApp eu aviso antes de entrar ao vivo e conto as novidades primeiro.
+    nota: "Seguir é privado: seu número não aparece para os outros seguidores."
+    botao_texto: Entrar no canal
+    botao_link: ""
+  - tipo: lives
+    mostrar: true
+    foto: /assets/img/live.webp
+    titulo: Bora pra live?
+    texto: É jogo, papo com o chat e resenha do começo ao fim.
+  - tipo: foto
+    mostrar: true
+    foto: /assets/img/sobre.webp
+    titulo: Prazer, Tony
+    texto: Sou do Maranhão, formado pelo IFMA e sigo estudando. Nas lives o assunto é game; no TikTok também rola biologia explicada sem complicação.
+    botao_texto: ""
+    botao_link: ""

@@ -1,0 +1,34 @@
+{%- assign destino = site.data.config.redes[page.rede] -%}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.titulo | escape }}</title>
+  <meta name="robots" content="noindex">
+  {%- if destino and destino != "" %}
+  <meta http-equiv="refresh" content="0; url={{ destino | escape }}">
+  <link rel="canonical" href="{{ destino | escape }}">
+  {%- endif %}
+  <link rel="icon" href="/assets/brand/logo.svg" type="image/svg+xml">
+  <meta property="og:title" content="{{ page.titulo | escape }}">
+  <meta property="og:description" content="{{ page.descricao | escape }}">
+  <meta property="og:image" content="https://tonypinheiro.com/assets/brand/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- if destino and destino != "" %}
+  <script>location.replace({{ destino | jsonify }})</script>
+  {%- endif %}
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center;
+           font: 18px/1.5 system-ui, sans-serif; background: #2541B2; color: #F2F5FB; }
+    a { color: #FFCB3D; font-weight: 700; }
+  </style>
+</head>
+<body>
+  {%- if destino and destino != "" %}
+  <p>Abrindo {{ page.nome }}…<br>Se não abrir sozinho, <a href="{{ destino | escape }}">toque aqui</a>.</p>
+  {%- else %}
+  <p>Esse link está desativado no momento.<br><a href="/">Ir para o início</a></p>
+  {%- endif %}
+</body>
+</html>
