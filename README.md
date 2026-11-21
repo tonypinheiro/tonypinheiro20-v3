@@ -1,30 +1,32 @@
-## google-web-stories-template
+# tonypinheiro.com
 
-### Description
-This template provides a reference for creating and editing AMP Web Stories ([Google Stories](https://stories.google)). 
+Site oficial do Tony Pinheiro: uma página em formato de story que leva quem chega para o canal do WhatsApp e para as redes (Instagram, TikTok, Twitch e Kick).
 
-### File Structure
+## Como está organizado
 
-```text
-google-web-stories-template
-  ├── assets/
-  │   └──  images, video, audio for story
-  ├── bookend.json
-  ├── index.html  --- AMP Web Stories code w/ reference notes.
-  └── README.md
+```
+index.html            a página inteira (HTML, CSS e JavaScript no mesmo arquivo)
+404.html              página de "não encontrado"
+whatsapp/ instagram/  links curtos: tonypinheiro.com/whatsapp abre o canal direto
+tiktok/ twitch/ kick/ (o mesmo vale para as outras redes)
+assets/img/           fotos dos stories (.webp)
+assets/brand/         logo, padrão de azulejo, ícones e a imagem de compartilhamento (og.jpg)
+assets/fonts/         fontes Anybody e Figtree, hospedadas no próprio site
+CNAME                 liga o GitHub Pages ao domínio tonypinheiro.com (não apague)
 ```
 
-### License
-This template is licensed under [Apache License, Version 2.0](https://github.com/ampproject/docs/blob/master/LICENSE).
+## Como editar
 
-I have included notes at key points throughout the `index.html` file to help the user define excactly what AMP dictates must be present in order for a Web Story to qualify to appear in Google searches.
+- **Textos e links:** tudo fica no `index.html`. Cada story é uma `<section class="cena">`, na ordem em que aparece.
+- **Tempo de cada story:** o atributo `data-dur` da seção, em segundos.
+- **Trocar uma foto:** substitua o arquivo em `assets/img/` mantendo o nome (formato vertical, de preferência 900 × 1600).
+- **Trocar um link de rede:** altere no `index.html` e também no `index.html` da pasta do link curto correspondente (por exemplo, `twitch/index.html`).
+- **Endereços diretos de cada story:** `tonypinheiro.com/#whatsapp`, `/#lives`, `/#sobre`, `/#links`.
 
-As of 6 October 2020, all qualifying Web Stories now have the potential to appear in the [Discover section of the Google app](https://blog.google/web-creators/web-stories-discover-search).
-Google has announced official support for the Web Stories format and plans to expand data analysis and advertising integrations accordingly.
+## Créditos
 
-Developer docs from [AMP](https://amp.dev/documentation/guides-and-tutorials/?format=stories) and [Google](https://developers.google.com/search/docs/guides/enable-web-stories) provide additional details about creating and publishing Web Stories.
+A versão anterior deste site usava o template [google-web-stories-template](https://github.com/killshot13/google-web-stories-template), de @killshot13 (licença Apache 2.0). Esta versão foi reescrita do zero e não usa código do template.
 
-Credit for these resources goes to [amp.dev](https://amp.dev/documentation/components/amp-story), where anyone who wishes to learn about Web Stories will find [Create Your First Web Story](https://amp.dev/documentation/guides-and-tutorials/start/visual_story/?format=stories), which is an interactive tutorial where you will build a template just like this one.
+Ícones das marcas: [Simple Icons](https://simpleicons.org) (CC0). Fontes: Anybody e Figtree (SIL Open Font License).
 
-### [View Live Version](https://killshot13.github.io/google-web-stories-template)
-_____________________________________________________
+Código, fotos e identidade visual © 2026 Tony Pinheiro. Todos os direitos reservados.

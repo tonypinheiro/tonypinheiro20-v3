@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tony Pinheiro">
+  <title>Tony Pinheiro</title>
+  <defs><clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath></defs>
+  <!-- Azulejo: o ladrilho azul e branco de São Luís -->
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" fill="#2541B2"/>
+    <g fill="none" stroke="#3A5AD4" stroke-width="4">
+      <circle cx="0" cy="0" r="17"/>
+      <circle cx="64" cy="0" r="17"/>
+      <circle cx="0" cy="64" r="17"/>
+    </g>
+  </g>
+  <!-- Monograma TP: a barra do T se curva e vira o P -->
+  <path fill="#F2F5FB" fill-rule="evenodd" d="M17.5 15.5H38A11 11 0 0 1 38 37.5H33V46A3.5 3.5 0 0 1 26 46V22.5H17.5A3.5 3.5 0 0 1 17.5 15.5ZM33 22.5V30.5H38A4 4 0 0 0 38 22.5Z"/>
+  <!-- Ponto "ao vivo" -->
+  <circle cx="51" cy="51" r="5" fill="#F0442E"/>
+</svg>

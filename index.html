@@ -1,294 +1,765 @@
-<!DOCTYPE html>
-<html ⚡>
-  <head>
-    <meta charset="utf-8" />
-    <title>Tony Pinheiro</title>
-    <link rel="canonical" href="pets.html" />
-    <meta
-      name="viewport"
-      content="width=device-width,minimum-scale=1,initial-scale=1"
-    />
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>document.documentElement.classList.add('js')</script>
+  <title>Tony Pinheiro | Site oficial</title>
+  <meta name="description" content="Lives de games, biologia e resenha. Entre no canal do Tony Pinheiro no WhatsApp e siga no Instagram, TikTok, Twitch e Kick.">
+  <link rel="canonical" href="https://tonypinheiro.com/">
+  <meta name="theme-color" content="#2541B2">
 
-    <!-- Take note of the unique scripts used here. Most, if not all Web Stories will require the first two scripts. -->
-    <script async src="https://cdn.ampproject.org/v0.js"></script>
+  <!-- Prévia ao compartilhar no WhatsApp, Instagram, X etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Tony Pinheiro">
+  <meta property="og:title" content="Tony Pinheiro">
+  <meta property="og:description" content="Entra no meu canal do WhatsApp e me acompanha nas lives.">
+  <meta property="og:url" content="https://tonypinheiro.com/">
+  <meta property="og:image" content="https://tonypinheiro.com/assets/brand/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tony Pinheiro: lives, games e resenha">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <script
-      async
-      custom-element="amp-story"
-      src="https://cdn.ampproject.org/v0/amp-story-1.0.js"
-    ></script>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/brand/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
-    <!-- This script specifically enables any embedded video content to render correctly on a Web Story. -->
-    <script
-      async
-      custom-element="amp-video"
-      src="https://cdn.ampproject.org/v0/amp-video-0.1.js"
-    ></script>
+  <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 
-    <style amp-boilerplate>
-      body {
-        -webkit-animation: -amp-start 8s steps(1, end) 0s 1 normal both;
-        -moz-animation: -amp-start 8s steps(1, end) 0s 1 normal both;
-        -ms-animation: -amp-start 8s steps(1, end) 0s 1 normal both;
-        animation: -amp-start 8s steps(1, end) 0s 1 normal both;
-      }
-      @-webkit-keyframes -amp-start {
-        from {
-          visibility: hidden;
-        }
-        to {
-          visibility: visible;
-        }
-      }
-      @-moz-keyframes -amp-start {
-        from {
-          visibility: hidden;
-        }
-        to {
-          visibility: visible;
-        }
-      }
-      @-ms-keyframes -amp-start {
-        from {
-          visibility: hidden;
-        }
-        to {
-          visibility: visible;
-        }
-      }
-      @-o-keyframes -amp-start {
-        from {
-          visibility: hidden;
-        }
-        to {
-          visibility: visible;
-        }
-      }
-      @keyframes -amp-start {
-        from {
-          visibility: hidden;
-        }
-        to {
-          visibility: visible;
-        }
-      }
-    </style>
-    <noscript
-      ><style amp-boilerplate>
-        body {
-          -webkit-animation: none;
-          -moz-animation: none;
-          -ms-animation: none;
-          animation: none;
-        }
-      </style></noscript
-    >
-    <link
-      href="https://fonts.googleapis.com/css?family=Oswald:200,300,400"
-      rel="stylesheet"
-    />
-    <style amp-custom>
-      amp-story {
-        font-family: "Oswald", sans-serif;
-        color: #fff;
-      }
-      amp-story-page {
-        background-color: #000;
-      }
-      h1 {
-        font-weight: bold;
-        font-size: 2.875em;
-        font-weight: normal;
-        line-height: 1.174;
-      }
-      p {
-        font-weight: normal;
-        font-size: 1.3em;
-        line-height: 1.5em;
-        color: #fff;
-      }
-      q {
-        font-weight: 300;
-        font-size: 1.1em;
-      }
-      amp-story-grid-layer.bottom {
-        align-content: end;
-      }
-      amp-story-grid-layer.noedge {
-        padding: 0px;
-      }
-      amp-story-grid-layer.center-text {
-        align-content: center;
-      }
-      .wrapper {
-        display: grid;
-        grid-template-columns: 50% 50%;
-        grid-template-rows: 50% 50%;
-      }
-      .banner-text {
-        text-align: center;
-        background-color: #000;
-        line-height: 2em;
-      }
-	  .bs-webstories-cta {
-		text-align: bottom;
-}
-    </style>
-	 <link rel="shortcut icon" src="assets/novo-favicon.png" />
-  </head>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Tony Pinheiro",
+    "url": "https://tonypinheiro.com/",
+    "image": "https://tonypinheiro.com/assets/img/capa.webp",
+    "sameAs": [
+      "https://www.instagram.com/tonypinheiro20/",
+      "https://www.tiktok.com/@tonypinheiro20",
+      "https://www.twitch.tv/tonypinheiro",
+      "https://kick.com/tonypinheiro20",
+      "https://whatsapp.com/channel/0029Vb9ZGrFIt5rmnAbMSN3p"
+    ]
+  }
+  </script>
 
-  <body>
-    <!-- Everything else is included inside the single child of the body element -- amp-story. -->
-    <!-- Four attributes are required for stories to be discovered on the web. Title, publisher name, publisher logo, and poster image. -->
-    <amp-story
-      standalone
-      title="Joy of Pets"
-      publisher="AMP tutorials"
-      publisher-logo-src="assets/AMP-Brand-White-Icon.svg"
-      poster-portrait-src="assets/cover.jpg"
-    >
-      <!-- These metadata attributes supplement and do not replace any Structured Data (e.g. JSON-LD) on the page. To ensure your Web Stories are discovered across all platforms, you should add Structured Data to all your AMP pages, including AMP stories. -->
-      <!-- Each amp-story component must have at least one or more amp-story-page children, which serve as the individual screens. -->
+  <style>
+    @font-face {
+      font-family: "Anybody";
+      src: url(assets/fonts/anybody.woff2) format("woff2");
+      font-weight: 100 900;
+      font-stretch: 50% 150%;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Figtree";
+      src: url(assets/fonts/figtree.woff2) format("woff2");
+      font-weight: 300 900;
+      font-display: swap;
+    }
 
-      <!-- Cover page -->
-      <amp-story-page id="cover">
-        <!-- Each amp-story-page component must have at least one or more layer components, which stack upon one another to create visual effects. -->
-        <amp-story-grid-layer template="fill">
-          <amp-img
-            src="assets/Tony-2.png"
-            width="720"
-            height="1280"
-            layout="responsive"
-          >
-          </amp-img>
-        </amp-story-grid-layer>
-        <amp-story-grid-layer template="vertical">
-          <h1>Eu Sou TONY PINHEIRO</h1>
-          <p>Site Oficial</p>
-	 <amp-story-cta-layer>
-    <a href="https://www.instagram.com/tonypinheiro20/" class="button">Me siga!</a>
-  </amp-story-cta-layer>
-      </amp-story-page>
+    :root {
+      --cobalto: #2541B2;      /* azul do azulejo */
+      --cobalto-vivo: #3A5AD4;
+      --louca: #F2F5FB;        /* branco de louça */
+      --noite: #0D1433;        /* azul-noite, no lugar do preto */
+      --sol: #FFCB3D;          /* amarelo dos botões principais */
+      --brasa: #F0442E;        /* "ao vivo" */
+      --cinza: #56607F;
+      --display: "Anybody", "Arial Narrow", sans-serif;
+      --texto: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --topo-seguro: env(safe-area-inset-top, 0px);
+      --base-segura: env(safe-area-inset-bottom, 0px);
+    }
 
- <!-- Page 3 (Bird): 3 layers (fill + vertical + vertical) + Audio-->
-      <amp-story-page id="page3" background-audio="assets/saudacao.mp3">
-        <amp-story-grid-layer template="fill">
-          <amp-img
-            src="assets/tony-pinheiro (0).webp"
-            width="720"
-            height="1280"
-            layout="responsive"
-          >
-          </amp-img>
-        </amp-story-grid-layer>
-        <amp-story-grid-layer template="vertical">
-          <h1>Início</h1>
-        </amp-story-grid-layer>
-        <amp-story-grid-layer template="vertical" class="bottom">
-          <q style="color:black; font-family:verdana; font-size:20px"
-            >Me considero uma pessoa modesta que busca sempre seus objetivos e 
-			procuro me aprimorar sempre, tendo em vista as minhas metas e objetivos.
-          </q>
-        </amp-story-grid-layer>
-      </amp-story-page>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--texto);
+      color: var(--noite);
+      background: var(--louca);
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; }
+    a { color: inherit; }
+    button { font: inherit; }
+    .icone { width: 1em; height: 1em; fill: currentColor; flex: none; }
+    .icone-linha { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    :focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; border-radius: 10px; }
+    .story[data-tema="claro"] :focus-visible, .cena-links :focus-visible { outline-color: var(--cobalto); }
 
-      <!-- Page 3 (Bird): 3 layers (fill + vertical + vertical) + Audio-->
-      <amp-story-page id="page3" background-audio="assets/bird-singing.mp3">
-        <amp-story-grid-layer template="fill">
-          <amp-img
-            src="assets/tony-pinheiro (0).webp"
-            width="720"
-            height="1280"
-            layout="responsive"
-          >
-          </amp-img>
-        </amp-story-grid-layer>
-        <amp-story-grid-layer template="vertical">
-          <h1>Estudos</h1>
-        </amp-story-grid-layer>
-        <amp-story-grid-layer template="vertical" class="bottom">
-          <q style="color:white; font-family:verdana; font-size:20px"
-            >Dentre outras coisas atualmente estou estudando buscando 
-			aprimoramento intelectual e quem sabe um futuro promissor
-          </q>
-        </amp-story-grid-layer>
-      </amp-story-page>
-	  
-	  <!-- Page 3 (Bird): 3 layers (fill + vertical + vertical) + Audio-->
-      <amp-story-page id="page3" background-audio="assets/bird-singing.mp3">
-        <amp-story-grid-layer template="fill">
-          <amp-img
-            src="assets/tony-pinheiro (0).webp"
-            width="720"
-            height="1280"
-            layout="responsive"
-          >
-          </amp-img>
-        </amp-story-grid-layer>
-        <amp-story-grid-layer template="vertical">
-          <h1>EU</h1>
-        </amp-story-grid-layer>
-        <amp-story-grid-layer template="vertical" class="bottom">
-          <q style="color:white; font-family:verdana; font-size:20px"
-            >Ainda vou colocar alguma coisa aqui, não se preocupe kkkkk
-          </q>
-        </amp-story-grid-layer>
-      </amp-story-page>
+    /* ---------- Palco: o fundo de azulejo no computador ---------- */
+    .palco {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(rgba(242, 245, 251, .9), rgba(242, 245, 251, .9)),
+        url(assets/brand/azulejo-claro.svg) 0 0 / 120px;
+    }
+    .moldura { position: relative; }
 
-      <!-- Page 5 (Collage): 2 layers + animations -->
-      <amp-story-page id="page5">
-        <amp-story-grid-layer template="vertical" class="noedge">
-          <div class="wrapper">
-            <amp-img
-              src="assets/Me siga nas minhas redes socias.png"
-              width="720"
-              height="1280"
-              layout="responsive"
-              animate-in="fade-in"
-              animate-in-delay="0.4s"
-            >
-            </amp-img>
-            <amp-img
-              src="assets/tony-pinheiro (0).webp"
-              width="720"
-              height="1280"
-              layout="responsive"
-              animate-in="fade-in"
-              animate-in-delay="0.6s"
-            >
-            </amp-img>
-            <amp-img
-              src="assets/tony-pinheiro (0).webp"
-              width="720"
-              height="1280"
-              layout="responsive"
-              animate-in="fade-in"
-              animate-in-delay="0.8s"
-            >
-            </amp-img>
-            <amp-img
-              src="assets/tony-pinheiro (0).webp"
-              width="720"
-              height="1280"
-              layout="responsive"
-              animate-in="fade-in"
-              animate-in-delay="1.0s"
-            >
-            </amp-img>
+    /* ---------- O story ---------- */
+    .story {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      background: var(--noite);
+      color: var(--louca);
+      overflow: hidden;
+    }
+
+    .cena {
+      position: relative;
+      isolation: isolate;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: calc(var(--topo-seguro) + 92px) 22px calc(var(--base-segura) + 108px);
+    }
+    .fundo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+    .cena-foto::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(to top, rgba(13, 20, 51, .94) 0%, rgba(13, 20, 51, .62) 34%, rgba(13, 20, 51, 0) 60%),
+        linear-gradient(to bottom, rgba(13, 20, 51, .6) 0%, rgba(13, 20, 51, 0) 20%);
+    }
+
+    .titulo {
+      font-family: var(--display);
+      font-stretch: 62%;
+      font-weight: 850;
+      line-height: .9;
+      letter-spacing: -.005em;
+      font-size: clamp(2.6rem, 15cqw, 5.4rem);
+      text-wrap: balance;
+    }
+    .titulo-2 { font-size: clamp(2.2rem, 12cqw, 4.4rem); }
+    .texto {
+      font-size: clamp(1rem, 4.4cqw, 1.2rem);
+      line-height: 1.45;
+      max-width: 31ch;
+      margin-top: 14px;
+      text-wrap: pretty;
+    }
+    .nota {
+      font-size: clamp(.875rem, 3.6cqw, 1rem);
+      line-height: 1.4;
+      max-width: 34ch;
+      margin-top: 14px;
+      opacity: .82;
+    }
+
+    /* Topo: barras de progresso + perfil */
+    .topo {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 5;
+      padding: calc(var(--topo-seguro) + 10px) 10px 0 12px;
+      color: var(--louca);
+      transition: color .3s;
+    }
+    .story[data-tema="claro"] .topo { color: var(--noite); }
+    .barras { display: flex; gap: 4px; list-style: none; padding: 0 2px 0 0; }
+    .barras li {
+      flex: 1;
+      height: 3px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: rgba(242, 245, 251, .32);
+      background: color-mix(in srgb, currentColor 30%, transparent);
+    }
+    .barras span {
+      display: block;
+      height: 100%;
+      background: currentColor;
+      transform-origin: left;
+      transform: scaleX(var(--p, 0));
+    }
+    .perfil { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    .perfil img { width: 36px; height: 36px; }
+    .perfil b { display: block; font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .perfil span { display: block; font-size: 12.5px; opacity: .78; }
+    .acoes { margin-left: auto; display: flex; }
+    .story[data-cena="links"] .perfil > :not(.acoes) { visibility: hidden; }
+    .btn-icone {
+      width: 42px; height: 42px;
+      display: grid; place-items: center;
+      border: 0; border-radius: 50%;
+      background: none; color: inherit;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .btn-icone:hover { background: rgba(242, 245, 251, .14); background: color-mix(in srgb, currentColor 12%, transparent); }
+    .btn-pausa .i-play { display: none; }
+    .story[data-pausado="sim"] .btn-pausa .i-play { display: block; }
+    .story[data-pausado="sim"] .btn-pausa .i-pausa { display: none; }
+
+    /* Botão fixo do WhatsApp */
+    .cta-fixo {
+      position: fixed;
+      left: 16px; right: 16px;
+      bottom: calc(var(--base-segura) + 16px);
+      z-index: 6;
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 18px 10px 10px;
+      border-radius: 18px;
+      background: var(--sol);
+      color: var(--noite);
+      text-decoration: none;
+      box-shadow: 0 14px 30px -12px rgba(13, 20, 51, .7);
+    }
+    .cta-fixo .ico {
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      border-radius: 13px;
+      background: var(--noite); color: var(--sol);
+      font-size: 24px;
+    }
+    .cta-fixo b { display: block; font-size: 17px; font-weight: 800; line-height: 1.2; }
+    .cta-fixo small { display: block; font-size: 13.5px; opacity: .78; }
+
+    /* ---------- Cena 1: capa ---------- */
+    .cena-capa { background: var(--louca); color: var(--noite); }
+    .arco-area { flex: 1; min-height: 0; display: grid; place-items: center; padding-bottom: 18px; }
+    .arco {
+      width: min(76cqw, calc((100cqh - 440px) * .8));
+      min-width: 150px;
+      aspect-ratio: 4 / 5;
+      padding: 9px;
+      border-radius: 50% 50% 26px 26px / 40% 40% 26px 26px;
+      background: var(--cobalto) url(assets/brand/azulejo-escuro.svg) 0 0 / 46px;
+    }
+    .arco img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+      border-radius: 50% 50% 18px 18px / 40% 40% 18px 18px;
+      background: #dfe3ea;
+    }
+    .cena-capa .titulo { color: var(--cobalto); }
+    .dica {
+      display: flex; align-items: center; gap: 6px;
+      margin-top: 16px;
+      font-size: 14px; font-weight: 600;
+      color: var(--cinza);
+    }
+
+    /* ---------- Cena 2: WhatsApp ---------- */
+    .cena-whats {
+      background: var(--cobalto) url(assets/brand/azulejo-escuro.svg) 0 0 / 72px;
+      color: var(--louca);
+      justify-content: center;
+      padding-bottom: calc(var(--base-segura) + 40px);
+    }
+    .selo-whats {
+      width: 68px; height: 68px;
+      display: grid; place-items: center;
+      border-radius: 20px;
+      background: var(--sol); color: var(--noite);
+      font-size: 38px;
+      margin-bottom: 22px;
+      box-shadow: 0 0 0 6px rgba(242, 245, 251, .14);
+    }
+    .btn-principal {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 58px;
+      margin-top: 26px;
+      padding: 0 22px;
+      border-radius: 18px;
+      background: var(--sol); color: var(--noite);
+      font-size: 18px; font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 14px 30px -12px rgba(13, 20, 51, .7);
+    }
+    .btn-principal .icone { font-size: 24px; }
+
+    /* ---------- Cena 3: lives ---------- */
+    .plataformas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .plataforma {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 46px;
+      padding: 0 15px;
+      border-radius: 14px;
+      background: rgba(242, 245, 251, .14);
+      border: 1px solid rgba(242, 245, 251, .3);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      font-size: 15.5px; font-weight: 700;
+      text-decoration: none;
+    }
+    .plataforma .icone { font-size: 19px; }
+    .plataforma:hover { background: rgba(242, 245, 251, .24); }
+
+    /* ---------- Cena 5: todos os links ---------- */
+    .cena-links {
+      background: var(--louca);
+      color: var(--noite);
+      justify-content: flex-start;
+      padding-top: 0;
+      padding-bottom: calc(var(--base-segura) + 24px);
+    }
+    .faixa {
+      flex: none;
+      height: calc(var(--topo-seguro) + 122px);
+      margin: 0 -22px;
+      background: var(--cobalto) url(assets/brand/azulejo-escuro.svg) 0 0 / 56px;
+    }
+    .links-cabeca { display: flex; align-items: flex-end; gap: 14px; margin-top: -36px; }
+    .links-cabeca img {
+      width: 78px; height: 78px;
+      border-radius: 20px;
+      box-shadow: 0 0 0 5px var(--louca);
+    }
+    .cena-links .titulo-2 { color: var(--cobalto); font-size: clamp(2rem, 10.5cqw, 3.4rem); }
+    .cena-links .texto { color: var(--cinza); margin-top: 10px; }
+    .lista { list-style: none; padding: 0; margin-top: 18px; }
+    .lista a { text-decoration: none; display: flex; align-items: center; gap: 14px; }
+    .lista b { display: block; font-size: 17px; font-weight: 700; line-height: 1.25; }
+    .lista small { display: block; font-size: 14.5px; color: var(--cinza); }
+    .lista .ico {
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: var(--cobalto); color: var(--louca);
+      font-size: 21px;
+    }
+    .lista .destaque a {
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--sol);
+      margin-bottom: 6px;
+    }
+    .lista .destaque .ico { background: var(--noite); color: var(--sol); font-size: 24px; }
+    .lista .destaque small { color: rgba(13, 20, 51, .75); }
+    .lista .linha a { padding: 13px 6px; border-bottom: 1px solid rgba(13, 20, 51, .1); }
+    .lista .linha a:hover { background: rgba(37, 65, 178, .06); }
+    .botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn {
+      flex: 1 1 120px;
+      min-height: 50px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(13, 20, 51, .16);
+      background: #fff; color: var(--noite);
+      font-size: 15px; font-weight: 700;
+      cursor: pointer;
+    }
+    .btn .icone { font-size: 18px; }
+    .btn:hover { border-color: var(--cobalto); }
+    .rodape { margin-top: 22px; font-size: 13px; color: var(--cinza); }
+
+    .aviso {
+      position: absolute;
+      left: 50%; bottom: calc(var(--base-segura) + 96px);
+      z-index: 8;
+      transform: translate(-50%, 12px);
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--noite); color: var(--louca);
+      font-size: 14.5px; font-weight: 600;
+      opacity: 0; pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+    .aviso.mostrar { opacity: 1; transform: translate(-50%, 0); }
+
+    .nav-lado { display: none; }
+
+    /* ---------- Modo story (com JavaScript) ---------- */
+    .js body { overflow: hidden; }
+    .js .story {
+      width: 100vw;
+      max-width: none;
+      height: 100vh;
+      height: 100dvh;
+      container-type: size;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .js .cena {
+      position: absolute;
+      inset: 0;
+      min-height: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .35s ease, visibility 0s linear .35s;
+    }
+    .js .cena.ativa { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+    .js .cena-links { overflow-y: auto; overscroll-behavior: contain; -webkit-user-select: text; user-select: text; }
+    .js .cta-fixo { position: absolute; transition: opacity .25s, transform .25s, visibility 0s; }
+    .js .story[data-cta="off"] .cta-fixo {
+      opacity: 0; visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity .2s, transform .2s, visibility 0s linear .2s;
+    }
+    .js .story.interagiu .dica { visibility: hidden; }
+
+    /* A entrada da capa: o único momento animado sem toque */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .cena-capa.ativa .arco { animation: surge .7s cubic-bezier(.2, .8, .2, 1) both; }
+      .js .cena-capa.ativa .titulo { animation: sobe .6s .12s cubic-bezier(.2, .8, .2, 1) both; }
+      @keyframes surge { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+      @keyframes sobe { from { opacity: 0; transform: translateY(16px); } }
+    }
+
+    /* Sem JavaScript: as cenas viram uma página comum, uma embaixo da outra */
+    html:not(.js) .barras, html:not(.js) .acoes, html:not(.js) .dica { display: none; }
+    html:not(.js) .story { margin: 0 auto; }
+
+    /* Computador e tablet: o story vira um "celular" no meio do azulejo */
+    @media (min-width: 600px) and (min-height: 560px) {
+      .js .story {
+        height: min(92vh, 900px);
+        height: min(92svh, 900px);
+        width: calc(min(92vh, 900px) * 9 / 16);
+        width: calc(min(92svh, 900px) * 9 / 16);
+        border-radius: 26px;
+        box-shadow: 0 50px 100px -40px rgba(37, 65, 178, .6), 0 0 0 1px rgba(13, 20, 51, .06);
+      }
+      .js .nav-lado {
+        position: absolute;
+        top: 50%;
+        display: grid; place-items: center;
+        width: 52px; height: 52px;
+        border-radius: 50%;
+        border: 0;
+        background: #fff; color: var(--cobalto);
+        font-size: 24px;
+        box-shadow: 0 10px 30px -12px rgba(13, 20, 51, .4);
+        cursor: pointer;
+        transform: translateY(-50%);
+      }
+      .js .nav-lado:disabled { opacity: 0; pointer-events: none; }
+      .js .nav-ant { right: calc(100% + 28px); }
+      .js .nav-prox { left: calc(100% + 28px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js .cena, .js .cena.ativa, .js .cta-fixo, .aviso { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Ícones das marcas: Simple Icons (CC0) -->
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+    <symbol id="i-twitch" viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></symbol>
+    <symbol id="i-kick" viewBox="0 0 24 24"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></symbol>
+    <!-- Ícones da interface -->
+    <symbol id="i-pausa" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></symbol>
+    <symbol id="i-compartilhar" viewBox="0 0 24 24"><g class="icone-linha"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></g></symbol>
+    <symbol id="i-ladrilhos" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-esq" viewBox="0 0 24 24"><path class="icone-linha" d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+    <symbol id="i-dir" viewBox="0 0 24 24"><path class="icone-linha" d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+    <symbol id="i-repetir" viewBox="0 0 24 24"><g class="icone-linha"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></g></symbol>
+  </svg>
+
+  <div class="palco">
+    <div class="moldura">
+      <button class="nav-lado nav-ant" type="button" aria-label="Story anterior"><svg class="icone"><use href="#i-esq"/></svg></button>
+
+      <main class="story" id="story" data-tema="claro" aria-label="Stories do Tony Pinheiro">
+
+        <div class="topo">
+          <ol class="barras" aria-hidden="true">
+            <li><span></span></li><li><span></span></li><li><span></span></li><li><span></span></li><li><span></span></li>
+          </ol>
+          <div class="perfil">
+            <img src="assets/brand/logo.svg" alt="" width="36" height="36">
+            <div>
+              <b>Tony Pinheiro</b>
+              <span>Site oficial</span>
+            </div>
+            <div class="acoes">
+              <button class="btn-icone btn-pausa" type="button" aria-label="Pausar os stories">
+                <svg class="icone i-pausa"><use href="#i-pausa"/></svg>
+                <svg class="icone i-play"><use href="#i-play"/></svg>
+              </button>
+              <button class="btn-icone" type="button" data-compartilhar aria-label="Compartilhar o site">
+                <svg class="icone"><use href="#i-compartilhar"/></svg>
+              </button>
+              <button class="btn-icone" type="button" data-ir="links" aria-label="Ver todos os links">
+                <svg class="icone"><use href="#i-ladrilhos"/></svg>
+              </button>
+            </div>
           </div>
-        </amp-story-grid-layer>
-        <amp-story-grid-layer template="vertical" class="center-text">
-          <p class="banner-text" animate-in="whoosh-in-right">
-            E esse sou EU!
-          </p>
-        </amp-story-grid-layer>
-      </amp-story-page>
+        </div>
 
-      <!-- The bookend is the correct way to properly bring a clean, shareable end to the Web Story. -->
-      <!-- Bookend -->
-      <amp-story-bookend src="bookend.json" layout="nodisplay">
-        <!-- View the associated json file to understand the linking here. -->
-      </amp-story-bookend>
-    </amp-story>
-  </body>
+        <!-- 1. Capa -->
+        <section class="cena cena-capa ativa" id="inicio" data-tema="claro" data-dur="6" aria-label="Início, 1 de 5">
+          <div class="arco-area">
+            <div class="arco">
+              <img src="assets/img/capa.webp" alt="Foto do Tony Pinheiro" width="720" height="791" fetchpriority="high">
+            </div>
+          </div>
+          <h1 class="titulo">Tony Pinheiro</h1>
+          <p class="texto">Lives de games, biologia e muita resenha. Tudo o que eu faço, num lugar só.</p>
+          <p class="dica"><svg class="icone"><use href="#i-dir"/></svg> Toque na tela para ver mais</p>
+        </section>
+
+        <!-- 2. Canal do WhatsApp -->
+        <section class="cena cena-whats" id="whatsapp" data-tema="escuro" data-dur="9" data-sem-cta aria-label="Canal do WhatsApp, 2 de 5">
+          <div class="selo-whats"><svg class="icone"><use href="#i-whatsapp"/></svg></div>
+          <h2 class="titulo titulo-2">Quer saber quando a live começa?</h2>
+          <p class="texto">No meu canal do WhatsApp eu aviso antes de entrar ao vivo e conto as novidades primeiro.</p>
+          <p class="nota">Seguir é privado: seu número não aparece para os outros seguidores.</p>
+          <a class="btn-principal" href="https://whatsapp.com/channel/0029Vb9ZGrFIt5rmnAbMSN3p" target="_blank" rel="noopener">
+            <svg class="icone"><use href="#i-whatsapp"/></svg> Entrar no canal
+          </a>
+        </section>
+
+        <!-- 3. Lives -->
+        <section class="cena cena-foto" id="lives" data-tema="escuro" data-dur="8" aria-label="Lives, 3 de 5">
+          <img class="fundo" src="assets/img/live.webp" alt="" width="900" height="1600" loading="lazy">
+          <h2 class="titulo titulo-2">Bora pra live?</h2>
+          <p class="texto">É jogo, papo com o chat e resenha do começo ao fim. Escolhe onde assistir:</p>
+          <div class="plataformas">
+            <a class="plataforma" href="https://www.twitch.tv/tonypinheiro" target="_blank" rel="noopener"><svg class="icone"><use href="#i-twitch"/></svg>Twitch</a>
+            <a class="plataforma" href="https://kick.com/tonypinheiro20" target="_blank" rel="noopener"><svg class="icone"><use href="#i-kick"/></svg>Kick</a>
+            <a class="plataforma" href="https://www.tiktok.com/@tonypinheiro20" target="_blank" rel="noopener"><svg class="icone"><use href="#i-tiktok"/></svg>TikTok</a>
+          </div>
+        </section>
+
+        <!-- 4. Sobre -->
+        <section class="cena cena-foto" id="sobre" data-tema="escuro" data-dur="8" aria-label="Sobre mim, 4 de 5">
+          <img class="fundo" src="assets/img/sobre.webp" alt="" width="900" height="1600" loading="lazy">
+          <h2 class="titulo titulo-2">Prazer, Tony</h2>
+          <p class="texto">Sou do Maranhão, formado pelo IFMA e sigo estudando. Nas lives o assunto é game; no TikTok também rola biologia explicada sem complicação.</p>
+        </section>
+
+        <!-- 5. Todos os links -->
+        <section class="cena cena-links" id="links" data-tema="escuro" data-final data-sem-cta aria-label="Todos os links, 5 de 5">
+          <div class="faixa"></div>
+          <div class="links-cabeca">
+            <img src="assets/brand/logo.svg" alt="" width="78" height="78">
+          </div>
+          <h2 class="titulo titulo-2" style="margin-top:14px">Tony Pinheiro</h2>
+          <p class="texto">Escolhe onde me acompanhar.</p>
+          <ul class="lista">
+            <li class="destaque">
+              <a href="https://whatsapp.com/channel/0029Vb9ZGrFIt5rmnAbMSN3p" target="_blank" rel="noopener">
+                <span class="ico"><svg class="icone"><use href="#i-whatsapp"/></svg></span>
+                <span><b>Meu WhatsApp</b><small>Canal com os avisos de live</small></span>
+              </a>
+            </li>
+            <li class="linha">
+              <a href="https://www.instagram.com/tonypinheiro20/" target="_blank" rel="noopener">
+                <span class="ico"><svg class="icone"><use href="#i-instagram"/></svg></span>
+                <span><b>Instagram</b><small>@tonypinheiro20</small></span>
+              </a>
+            </li>
+            <li class="linha">
+              <a href="https://www.tiktok.com/@tonypinheiro20" target="_blank" rel="noopener">
+                <span class="ico"><svg class="icone"><use href="#i-tiktok"/></svg></span>
+                <span><b>TikTok</b><small>@tonypinheiro20</small></span>
+              </a>
+            </li>
+            <li class="linha">
+              <a href="https://www.twitch.tv/tonypinheiro" target="_blank" rel="noopener">
+                <span class="ico"><svg class="icone"><use href="#i-twitch"/></svg></span>
+                <span><b>Twitch</b><small>twitch.tv/tonypinheiro</small></span>
+              </a>
+            </li>
+            <li class="linha">
+              <a href="https://kick.com/tonypinheiro20" target="_blank" rel="noopener">
+                <span class="ico"><svg class="icone"><use href="#i-kick"/></svg></span>
+                <span><b>Kick</b><small>kick.com/tonypinheiro20</small></span>
+              </a>
+            </li>
+          </ul>
+          <div class="botoes">
+            <button class="btn" type="button" data-compartilhar><svg class="icone"><use href="#i-compartilhar"/></svg>Compartilhar</button>
+            <button class="btn" type="button" data-ir="inicio"><svg class="icone"><use href="#i-repetir"/></svg>Ver de novo</button>
+          </div>
+          <p class="rodape">© 2026 Tony Pinheiro</p>
+        </section>
+
+        <a class="cta-fixo" href="https://whatsapp.com/channel/0029Vb9ZGrFIt5rmnAbMSN3p" target="_blank" rel="noopener">
+          <span class="ico"><svg class="icone"><use href="#i-whatsapp"/></svg></span>
+          <span><b>Meu WhatsApp</b><small>Canal com os avisos de live</small></span>
+        </a>
+
+        <p class="aviso" role="status" aria-live="polite"></p>
+      </main>
+
+      <button class="nav-lado nav-prox" type="button" aria-label="Próximo story"><svg class="icone"><use href="#i-dir"/></svg></button>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    const story = document.getElementById('story');
+    const cenas = [...story.querySelectorAll('.cena')];
+    const barras = [...story.querySelectorAll('.barras span')];
+    const cta = story.querySelector('.cta-fixo');
+    const btnPausa = story.querySelector('.btn-pausa');
+    const navAnt = document.querySelector('.nav-ant');
+    const navProx = document.querySelector('.nav-prox');
+    const avisoEl = story.querySelector('.aviso');
+    const reduzMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const pausas = new Set();   // motivos para o tempo parar: 'usuario', 'segurar', 'oculto'
+    let atual = 0, inicio = 0, decorrido = 0, quadro = 0;
+
+    const duracao = () => (parseFloat(cenas[atual].dataset.dur) || 0) * 1000;
+    const automatico = () => !reduzMovimento.matches && duracao() > 0;
+
+    function ir(i, { atualizarEndereco = true } = {}) {
+      i = Math.max(0, Math.min(cenas.length - 1, i));
+      cenas.forEach((cena, n) => {
+        const ativa = n === i;
+        cena.classList.toggle('ativa', ativa);
+        cena.inert = !ativa;
+      });
+      barras.forEach((b, n) => b.style.setProperty('--p', n < i ? 1 : 0));
+      atual = i;
+      decorrido = 0;
+      inicio = performance.now();
+
+      const cena = cenas[i];
+      story.dataset.tema = cena.dataset.tema || 'escuro';
+      story.dataset.cena = cena.id;
+      const semCta = cena.hasAttribute('data-sem-cta');
+      story.dataset.cta = semCta ? 'off' : 'on';
+      cta.inert = semCta;
+      if (!automatico()) barras[i].style.setProperty('--p', 1);
+      if (cena.classList.contains('cena-links')) cena.scrollTop = 0;
+
+      navAnt.disabled = i === 0;
+      navProx.disabled = i === cenas.length - 1;
+
+      if (atualizarEndereco) {
+        const endereco = i === 0 ? location.pathname + location.search : '#' + cena.id;
+        history.replaceState(null, '', endereco);
+      }
+      cancelAnimationFrame(quadro);
+      if (automatico()) quadro = requestAnimationFrame(passo);
+    }
+
+    function passo(agora) {
+      if (pausas.size) {
+        inicio = agora - decorrido;           // congela o progresso
+      } else {
+        decorrido = agora - inicio;
+        const p = Math.min(1, decorrido / duracao());
+        barras[atual].style.setProperty('--p', p);
+        if (p >= 1) { ir(atual + 1); return; }
+      }
+      quadro = requestAnimationFrame(passo);
+    }
+
+    function pausar(motivo, ligar) {
+      ligar ? pausas.add(motivo) : pausas.delete(motivo);
+      story.dataset.pausado = pausas.has('usuario') ? 'sim' : 'nao';
+      btnPausa.setAttribute('aria-label', pausas.has('usuario') ? 'Continuar os stories' : 'Pausar os stories');
+    }
+
+    function marcarInteracao() { story.classList.add('interagiu'); }
+
+    // Toque: esquerda volta, direita avança; segurar pausa; arrastar para o lado troca
+    let toque = null;
+    story.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('a, button, .cena-links')) return;
+      toque = { x: e.clientX, y: e.clientY, t: performance.now() };
+      pausar('segurar', true);
+    });
+    const soltar = (e) => {
+      if (!toque) return;
+      pausar('segurar', false);
+      const dx = e.clientX - toque.x, dy = e.clientY - toque.y, dt = performance.now() - toque.t;
+      toque = null;
+      if (e.type === 'pointercancel') return;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        marcarInteracao(); ir(atual + (dx < 0 ? 1 : -1)); return;
+      }
+      if (dt < 300 && Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+        const r = story.getBoundingClientRect();
+        marcarInteracao();
+        ir(atual + (e.clientX - r.left < r.width * 0.3 ? -1 : 1));
+      }
+    };
+    addEventListener('pointerup', soltar);
+    addEventListener('pointercancel', soltar);
+    story.addEventListener('contextmenu', (e) => { if (!e.target.closest('a')) e.preventDefault(); });
+
+    addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowRight') { marcarInteracao(); ir(atual + 1); }
+      else if (e.key === 'ArrowLeft') { marcarInteracao(); ir(atual - 1); }
+    });
+
+    navAnt.addEventListener('click', () => { marcarInteracao(); ir(atual - 1); });
+    navProx.addEventListener('click', () => { marcarInteracao(); ir(atual + 1); });
+    btnPausa.addEventListener('click', () => pausar('usuario', !pausas.has('usuario')));
+
+    document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => {
+      marcarInteracao();
+      ir(cenas.findIndex((c) => c.id === b.dataset.ir));
+    }));
+
+    document.addEventListener('visibilitychange', () => pausar('oculto', document.hidden));
+
+    function aviso(texto) {
+      avisoEl.textContent = texto;
+      avisoEl.classList.add('mostrar');
+      clearTimeout(aviso.t);
+      aviso.t = setTimeout(() => avisoEl.classList.remove('mostrar'), 2600);
+    }
+
+    async function compartilhar() {
+      const dados = {
+        title: 'Tony Pinheiro',
+        text: 'Me acompanha nas lives e entra no meu canal do WhatsApp:',
+        url: 'https://tonypinheiro.com/'
+      };
+      pausar('segurar', true);
+      try {
+        if (navigator.share) {
+          await navigator.share(dados);
+        } else {
+          await navigator.clipboard.writeText(dados.url);
+          aviso('Link copiado');
+        }
+      } catch (erro) {
+        if (erro.name !== 'AbortError') aviso('Para compartilhar, copie o endereço: tonypinheiro.com');
+      } finally {
+        pausar('segurar', false);
+      }
+    }
+    document.querySelectorAll('[data-compartilhar]').forEach((b) => b.addEventListener('click', compartilhar));
+
+    // Endereços diretos: tonypinheiro.com/#whatsapp, /#lives, /#links...
+    const pelaHash = () => cenas.findIndex((c) => '#' + c.id === location.hash);
+    addEventListener('hashchange', () => { const i = pelaHash(); if (i >= 0) ir(i, { atualizarEndereco: false }); });
+    reduzMovimento.addEventListener?.('change', () => ir(atual, { atualizarEndereco: false }));
+
+    const inicial = pelaHash();
+    ir(inicial >= 0 ? inicial : 0, { atualizarEndereco: false });
+  })();
+  </script>
+</body>
 </html>
