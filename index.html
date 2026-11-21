@@ -213,29 +213,37 @@ layout: null
     .story[data-pausado="sim"] .btn-pausa .i-play { display: block; }
     .story[data-pausado="sim"] .btn-pausa .i-pausa { display: none; }
 
-    /* Botão fixo do WhatsApp */
+    /* Faixa fixa: rosto, chamada e botão (inspirada no banner do site de 2022) */
     .cta-fixo {
       position: fixed;
-      left: 16px; right: 16px;
-      bottom: calc(var(--base-segura) + 16px);
+      left: 12px; right: 12px;
+      bottom: calc(var(--base-segura) + 14px);
       z-index: 6;
-      display: flex; align-items: center; gap: 12px;
-      padding: 10px 18px 10px 10px;
-      border-radius: 18px;
-      background: var(--sol);
-      color: var(--noite);
+      display: flex; align-items: center; gap: 11px;
+      padding: 9px;
+      border-radius: 20px;
+      background: rgba(13, 20, 51, .94);
+      border: 1px solid rgba(242, 245, 251, .14);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      color: var(--louca);
       text-decoration: none;
-      box-shadow: 0 14px 30px -12px rgba(13, 20, 51, .7);
+      box-shadow: 0 16px 34px -14px rgba(13, 20, 51, .8);
     }
-    .cta-fixo .ico {
-      width: 44px; height: 44px;
-      display: grid; place-items: center;
+    .cta-fixo .rosto { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px var(--sol); }
+    .cta-fixo .textos { flex: 1; min-width: 0; line-height: 1.22; }
+    .cta-fixo b { display: block; font-size: 16px; font-weight: 800; }
+    .cta-fixo small { display: block; font-size: 13px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cta-fixo .arroba { font-size: 11.5px; opacity: .55; }
+    .cta-fixo .botao-faixa {
+      flex: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 42px; padding: 0 14px;
       border-radius: 13px;
-      background: var(--noite); color: var(--sol);
-      font-size: 24px;
+      background: var(--sol); color: var(--noite);
+      font-size: 15px; font-weight: 800;
     }
-    .cta-fixo b { display: block; font-size: 17px; font-weight: 800; line-height: 1.2; }
-    .cta-fixo small { display: block; font-size: 13.5px; opacity: .78; }
+    .cta-fixo .botao-faixa .icone { font-size: 18px; }
 
     /* ---------- Capa ---------- */
     .cena-capa { background: var(--louca); color: var(--noite); }
@@ -599,10 +607,20 @@ layout: null
           </section>
         </noscript>
 
-        <a class="cta-fixo" href="{{ redes.whatsapp | escape }}" target="_blank" rel="noopener" data-umami-event="whatsapp" data-umami-event-local="fixo">
-          <span class="ico"><svg class="icone"><use href="#i-whatsapp"/></svg></span>
-          <span><b>Meu WhatsApp</b><small>Canal com os avisos de live</small></span>
+        <!-- Faixa fixa (editável em Configurações > Faixa fixa). Sem link próprio, leva ao canal do WhatsApp. -->
+        {%- assign f = cfg.faixa -%}
+        {%- assign f_link = f.link | default: redes.whatsapp -%}
+        {%- if f_link and f_link != "" %}
+        <a class="cta-fixo" href="{{ f_link | escape }}" target="_blank" rel="noopener" data-umami-event="faixa" data-umami-event-local="fixo">
+          <img class="rosto" src="{{ f.foto | default: '/assets/img/avatar.webp' | escape }}" alt="" width="48" height="48">
+          <span class="textos">
+            <b>{{ f.titulo | default: 'Meu WhatsApp' | escape }}</b>
+            <small>{{ f.texto | default: 'Avisos de live em primeira mão' | escape }}</small>
+            {%- if f.arroba and f.arroba != "" %}<small class="arroba">{{ f.arroba | escape }}</small>{% endif %}
+          </span>
+          <span class="botao-faixa">{% if f_link contains "whatsapp" %}<svg class="icone"><use href="#i-whatsapp"/></svg>{% endif %}{{ f.botao | default: 'Entrar' | escape }}</span>
         </a>
+        {%- endif %}
 
         <p class="aviso" role="status" aria-live="polite"></p>
       </main>
@@ -842,7 +860,7 @@ layout: null
             <button class="btn" type="button" data-compartilhar>${icone('compartilhar')}Compartilhar</button>
             <button class="btn" type="button" data-ir="inicio">${icone('repetir')}Ver de novo</button>
           </div>
-          <p class="rodape">© ${new Date().getFullYear()} ${esc(nome)}</p>`,
+          <p class="rodape">© ${new Date().getFullYear()} ${esc(nome)}. Todos os direitos reservados.<br>Este site conta visitas de forma anônima, sem cookies.</p>`,
       };
     }
 
@@ -870,15 +888,15 @@ layout: null
 
     const story = document.getElementById('story');
     const cta = story.querySelector('.cta-fixo');
+    const ancora = cta || story.querySelector('.aviso');
     const total = cenasDados.length;
     story.querySelector('.barras').innerHTML = cenasDados.map(() => '<li><span></span></li>').join('');
-    cta.insertAdjacentHTML('beforebegin', cenasDados.map((c, i) => `
+    ancora.insertAdjacentHTML('beforebegin', cenasDados.map((c, i) => `
       <section class="cena ${c.classe}" id="${esc(c.id)}" data-tema="${c.tema}" data-dur="${c.dur}"
         ${c.semCta ? 'data-sem-cta' : ''} ${c.final ? 'data-final' : ''}
         aria-label="${esc(temTexto(c.rotulo) ? c.rotulo : 'Story')}, ${i + 1} de ${total}">${c.html}</section>`).join(''));
 
-    if (link(redes.whatsapp)) cta.href = link(redes.whatsapp);
-    else cta.remove();
+
     story.querySelectorAll('.perfil b').forEach((b) => { b.textContent = nome; });
 
     /* Contador de visitas (Umami): só liga se o ID estiver preenchido */
@@ -923,7 +941,7 @@ layout: null
       story.dataset.cena = cena.id;
       const semCta = cena.hasAttribute('data-sem-cta');
       story.dataset.cta = semCta ? 'off' : 'on';
-      if (cta.isConnected) cta.inert = semCta;
+      if (cta) cta.inert = semCta;
       if (!automatico()) barras[i].style.setProperty('--p', 1);
       if (cena.classList.contains('cena-links')) cena.scrollTop = 0;
 

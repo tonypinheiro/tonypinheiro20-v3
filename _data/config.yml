@@ -8,6 +8,13 @@ redes:
   twitch: https://www.twitch.tv/tonypinheiro
   kick: https://kick.com/tonypinheiro20
 email: ""
+faixa:
+  foto: /assets/img/avatar.webp
+  titulo: Meu WhatsApp
+  texto: Avisos de live em primeira mão
+  arroba: "@tonypinheiro20"
+  botao: Entrar
+  link: ""
 lives:
   dias:
     - segunda

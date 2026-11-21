@@ -176,6 +176,33 @@ content:
           - name: kick
             label: Kick
             type: string
+      - name: faixa
+        label: Faixa fixa (embaixo dos stories)
+        description: A barra com o seu rosto, a chamada e o botão. Sem link, ela leva ao seu canal do WhatsApp.
+        type: object
+        fields:
+          - name: foto
+            label: Foto do rosto (quadrada)
+            type: image
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Texto
+            type: string
+          - name: arroba
+            label: "Linha pequena (exemplo: seu @)"
+            type: string
+          - name: botao
+            label: Texto do botão
+            type: string
+          - name: link
+            label: Link (opcional)
+            type: string
+            description: Deixe vazio para usar o canal do WhatsApp. Serve para divulgar outra coisa, como um e-book ou um produto.
+            pattern:
+              regex: "^(https?://.+)?$"
+              message: O link precisa começar com https://
       - name: email
         label: E-mail para parcerias
         type: string
