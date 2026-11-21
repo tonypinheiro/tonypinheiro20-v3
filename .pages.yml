@@ -156,6 +156,13 @@ content:
       - name: foto
         label: Foto da capa
         type: image
+      - name: avatar
+        label: Foto de perfil (rosto, quadrada)
+        type: image
+        description: Aparece no topo dos stories, na tela de links e na faixa de baixo.
+      - name: arroba
+        label: Seu @
+        type: string
       - name: redes
         label: Links das redes
         description: Deixe vazio o que você não quiser mostrar.
@@ -182,7 +189,7 @@ content:
         type: object
         fields:
           - name: foto
-            label: Foto do rosto (quadrada)
+            label: Foto do rosto (opcional; sem foto, usa a foto de perfil)
             type: image
           - name: titulo
             label: Título

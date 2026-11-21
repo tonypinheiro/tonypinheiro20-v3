@@ -32,7 +32,7 @@ index.html            a página: monta os stories a partir de _data
 _layouts/redirect.html  modelo dos links curtos das redes
 assets/img/           fotos (as que você sobe pelo editor vão para cá)
 assets/brand/         logo, padrão de azulejo, ícones, imagem de compartilhamento
-assets/fonts/         fontes Anybody e Figtree
+assets/fonts/         fontes TikTok Sans e Roboto
 CNAME                 liga o GitHub Pages ao domínio tonypinheiro.com (não apague)
 ```
 
@@ -40,6 +40,6 @@ CNAME                 liga o GitHub Pages ao domínio tonypinheiro.com (não apa
 
 A versão anterior deste site usava o template [google-web-stories-template](https://github.com/killshot13/google-web-stories-template), de @killshot13 (licença Apache 2.0). Esta versão foi reescrita do zero e não usa código do template.
 
-Ícones das marcas: [Simple Icons](https://simpleicons.org) (CC0). Fontes: Anybody e Figtree (SIL Open Font License, ver `assets/fonts/OFL.txt`).
+Ícones das marcas: [Simple Icons](https://simpleicons.org) (CC0). Fontes: TikTok Sans e Roboto (SIL Open Font License, ver `assets/fonts/OFL.txt`).
 
 Código, fotos e identidade visual © 2026 Tony Pinheiro. Todos os direitos reservados.

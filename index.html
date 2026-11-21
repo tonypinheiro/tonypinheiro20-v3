@@ -14,7 +14,7 @@ layout: null
   <title>{{ cfg.nome | escape }} | Site oficial</title>
   <meta name="description" content="Lives de games, biologia e resenha. Entre no canal do {{ cfg.nome | escape }} no WhatsApp e siga no Instagram, TikTok, Twitch e Kick.">
   <link rel="canonical" href="https://tonypinheiro.com/">
-  <meta name="theme-color" content="#2541B2">
+  <meta name="theme-color" content="#000000">
 
   <!-- Prévia ao compartilhar no WhatsApp, Instagram, X etc. -->
   <meta property="og:type" content="website">
@@ -34,8 +34,8 @@ layout: null
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/tiktok-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
 
   <script type="application/ld+json">
   {
@@ -50,29 +50,34 @@ layout: null
 
   <style>
     @font-face {
-      font-family: "Anybody";
-      src: url(/assets/fonts/anybody.woff2) format("woff2");
-      font-weight: 100 900;
-      font-stretch: 50% 150%;
+      font-family: "TikTok Sans";
+      src: url(/assets/fonts/tiktok-sans.woff2) format("woff2");
+      font-weight: 300 900;
+      font-stretch: 75% 150%;
       font-display: swap;
     }
     @font-face {
-      font-family: "Figtree";
-      src: url(/assets/fonts/figtree.woff2) format("woff2");
-      font-weight: 300 900;
+      font-family: "Roboto";
+      src: url(/assets/fonts/roboto.woff2) format("woff2");
+      font-weight: 100 900;
       font-display: swap;
     }
 
     :root {
-      --cobalto: #2541B2;      /* azul do azulejo */
-      --cobalto-vivo: #3A5AD4;
-      --louca: #F2F5FB;        /* branco de louça */
-      --noite: #0D1433;        /* azul-noite, no lugar do preto */
-      --sol: #FFCB3D;          /* amarelo dos botões principais */
-      --brasa: #F0442E;        /* "ao vivo" */
-      --cinza: #56607F;
-      --display: "Anybody", "Arial Narrow", sans-serif;
-      --texto: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --preto: #000000;
+      --tinta: #161823;        /* superfícies escuras */
+      --ciano: #25F4EE;
+      --rosa: #FE2C55;         /* botões principais */
+      --branco: #FFFFFF;
+      --cinza: rgba(255, 255, 255, .64);
+      --linha: rgba(255, 255, 255, .12);
+      --fonte: "TikTok Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      /* a faixa de baixo mantém o visual do banner do e-book de 2022 */
+      --faixa-fundo: #252728;
+      --faixa-botao: #0062A1;
+      --faixa-cinza: #707070;
+      --faixa-fonte: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --sombra-dupla: -0.045em -0.03em 0 var(--ciano), 0.045em 0.03em 0 var(--rosa);
       --topo-seguro: env(safe-area-inset-top, 0px);
       --base-segura: env(safe-area-inset-bottom, 0px);
     }
@@ -80,9 +85,9 @@ layout: null
     *, *::before, *::after { box-sizing: border-box; margin: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: var(--texto);
-      color: var(--noite);
-      background: var(--louca);
+      font-family: var(--fonte);
+      color: var(--branco);
+      background: var(--preto);
       -webkit-font-smoothing: antialiased;
     }
     img, svg { display: block; }
@@ -91,18 +96,18 @@ layout: null
     .icone { width: 1em; height: 1em; fill: currentColor; flex: none; }
     .icone-linha { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    :focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; border-radius: 10px; }
-    .story[data-tema="claro"] :focus-visible, .cena-links :focus-visible { outline-color: var(--cobalto); }
+    :focus-visible { outline: 3px solid var(--ciano); outline-offset: 3px; border-radius: 8px; }
 
-    /* ---------- Palco: o fundo de azulejo no computador ---------- */
+    /* ---------- Palco: o fundo no computador ---------- */
     .palco {
       min-height: 100vh;
       min-height: 100svh;
       display: grid;
       place-items: center;
       background:
-        linear-gradient(rgba(242, 245, 251, .9), rgba(242, 245, 251, .9)),
-        url(/assets/brand/azulejo-claro.svg) 0 0 / 120px;
+        radial-gradient(40% 50% at 18% 30%, rgba(37, 244, 238, .16), transparent 70%),
+        radial-gradient(40% 50% at 82% 70%, rgba(254, 44, 85, .18), transparent 70%),
+        var(--preto);
     }
     .moldura { position: relative; }
 
@@ -111,11 +116,10 @@ layout: null
       position: relative;
       width: 100%;
       max-width: 480px;
-      background: var(--noite);
-      color: var(--louca);
+      background: var(--preto);
+      color: var(--branco);
       overflow: hidden;
     }
-
     .cena {
       position: relative;
       isolation: isolate;
@@ -123,81 +127,45 @@ layout: null
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: calc(var(--topo-seguro) + 92px) 22px calc(var(--base-segura) + 108px);
+      padding: calc(var(--topo-seguro) + 88px) 22px calc(var(--base-segura) + 100px);
+      background: var(--preto);
     }
-    .fundo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: -2;
-    }
+    .fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
     .cena-foto::after {
       content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
+      position: absolute; inset: 0; z-index: -1;
       background:
-        linear-gradient(to top, rgba(13, 20, 51, .94) 0%, rgba(13, 20, 51, .62) 34%, rgba(13, 20, 51, 0) 60%),
-        linear-gradient(to bottom, rgba(13, 20, 51, .6) 0%, rgba(13, 20, 51, 0) 20%);
+        linear-gradient(to top, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .6) 34%, rgba(0, 0, 0, 0) 60%),
+        linear-gradient(to bottom, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, 0) 20%);
     }
 
     .titulo {
-      font-family: var(--display);
-      font-stretch: 62%;
-      font-weight: 850;
-      line-height: .9;
-      letter-spacing: -.005em;
+      font-family: var(--fonte);
+      font-stretch: 75%;
+      font-weight: 900;
+      line-height: .92;
+      letter-spacing: -.01em;
       font-size: clamp(2.6rem, 15cqw, 5.4rem);
+      text-shadow: var(--sombra-dupla);
       text-wrap: balance;
     }
     .titulo-2 { font-size: clamp(2.2rem, 12cqw, 4.4rem); }
-    .texto {
-      font-size: clamp(1rem, 4.4cqw, 1.2rem);
-      line-height: 1.45;
-      max-width: 31ch;
-      margin-top: 14px;
-      text-wrap: pretty;
-    }
-    .nota {
-      font-size: clamp(.875rem, 3.6cqw, 1rem);
-      line-height: 1.4;
-      max-width: 34ch;
-      margin-top: 14px;
-      opacity: .82;
-    }
+    .texto { font-size: clamp(1rem, 4.4cqw, 1.2rem); line-height: 1.45; max-width: 31ch; margin-top: 14px; text-wrap: pretty; }
+    .nota { font-size: clamp(.875rem, 3.6cqw, 1rem); line-height: 1.4; max-width: 34ch; margin-top: 14px; color: var(--cinza); }
 
     /* Topo: barras de progresso + perfil */
     .topo {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      z-index: 5;
+      position: absolute; top: 0; left: 0; right: 0; z-index: 5;
       padding: calc(var(--topo-seguro) + 10px) 10px 0 12px;
-      color: var(--louca);
-      transition: color .3s;
+      color: var(--branco);
     }
-    .story[data-tema="claro"] .topo { color: var(--noite); }
     .barras { display: flex; gap: 4px; list-style: none; padding: 0 2px 0 0; }
-    .barras li {
-      flex: 1;
-      height: 3px;
-      border-radius: 3px;
-      overflow: hidden;
-      background: rgba(242, 245, 251, .32);
-      background: color-mix(in srgb, currentColor 30%, transparent);
-    }
-    .barras span {
-      display: block;
-      height: 100%;
-      background: currentColor;
-      transform-origin: left;
-      transform: scaleX(var(--p, 0));
-    }
+    .barras li { flex: 1; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, .3); }
+    .barras span { display: block; height: 100%; background: var(--branco); transform-origin: left; transform: scaleX(var(--p, 0)); }
     .perfil { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-    .perfil img { width: 36px; height: 36px; }
+    .perfil img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--branco); }
     .perfil b { display: block; font-size: 15px; font-weight: 700; line-height: 1.2; }
-    .perfil span { display: block; font-size: 12.5px; opacity: .78; }
+    .perfil span { display: block; font-size: 12.5px; color: var(--cinza); }
     .acoes { margin-left: auto; display: flex; }
     .story[data-cena="links"] .perfil > :not(.acoes) { visibility: hidden; }
     .btn-icone {
@@ -205,293 +173,204 @@ layout: null
       display: grid; place-items: center;
       border: 0; border-radius: 50%;
       background: none; color: inherit;
-      font-size: 22px;
-      cursor: pointer;
+      font-size: 22px; cursor: pointer;
     }
-    .btn-icone:hover { background: rgba(242, 245, 251, .14); background: color-mix(in srgb, currentColor 12%, transparent); }
+    .btn-icone:hover { background: rgba(255, 255, 255, .12); }
     .btn-pausa .i-play { display: none; }
     .story[data-pausado="sim"] .btn-pausa .i-play { display: block; }
     .story[data-pausado="sim"] .btn-pausa .i-pausa { display: none; }
 
-    /* Faixa fixa: rosto, chamada e botão (inspirada no banner do site de 2022) */
+    /* Faixa fixa: o banner do e-book de 2022, preservado (fundo, cores, fonte e barra reta) */
     .cta-fixo {
       position: fixed;
-      left: 12px; right: 12px;
-      bottom: calc(var(--base-segura) + 14px);
+      left: 0; right: 0; bottom: 0;
       z-index: 6;
-      display: flex; align-items: center; gap: 11px;
-      padding: 9px;
-      border-radius: 20px;
-      background: rgba(13, 20, 51, .94);
-      border: 1px solid rgba(242, 245, 251, .14);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      color: var(--louca);
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px calc(var(--base-segura) + 10px);
+      background: var(--faixa-fundo);
+      color: #fff;
+      font-family: var(--faixa-fonte);
       text-decoration: none;
-      box-shadow: 0 16px 34px -14px rgba(13, 20, 51, .8);
     }
-    .cta-fixo .rosto { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px var(--sol); }
-    .cta-fixo .textos { flex: 1; min-width: 0; line-height: 1.22; }
-    .cta-fixo b { display: block; font-size: 16px; font-weight: 800; }
-    .cta-fixo small { display: block; font-size: 13px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cta-fixo .arroba { font-size: 11.5px; opacity: .55; }
+    .cta-fixo .rosto { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; background: #e9e9e9; }
+    .cta-fixo .textos { flex: 1; min-width: 0; line-height: 1.25; }
+    .cta-fixo b { display: block; font-size: 16px; font-weight: 500; }
+    .cta-fixo small { display: block; font-size: 14px; font-weight: 500; }
+    .cta-fixo .arroba { font-size: 12.5px; font-weight: 500; color: var(--faixa-cinza); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .cta-fixo .botao-faixa {
       flex: none;
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 7px;
       min-height: 42px; padding: 0 14px;
-      border-radius: 13px;
-      background: var(--sol); color: var(--noite);
-      font-size: 15px; font-weight: 800;
+      background: var(--faixa-botao); color: #fff;
+      font-size: 16px; font-weight: 500;
     }
     .cta-fixo .botao-faixa .icone { font-size: 18px; }
 
     /* ---------- Capa ---------- */
-    .cena-capa { background: var(--louca); color: var(--noite); }
-    .arco-area { flex: 1; min-height: 0; display: grid; place-items: center; padding-bottom: 18px; }
+    .arco-area { flex: 1; min-height: 0; display: grid; place-items: center; padding-bottom: 22px; }
     .arco {
-      width: min(76cqw, calc((100cqh - 440px) * .8));
+      width: min(66cqw, calc(100cqh - 440px));
       min-width: 150px;
-      aspect-ratio: 4 / 5;
-      padding: 9px;
-      border-radius: 50% 50% 26px 26px / 40% 40% 26px 26px;
-      background: var(--cobalto) url(/assets/brand/azulejo-escuro.svg) 0 0 / 46px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      box-shadow: -7px -5px 0 0 var(--ciano), 7px 5px 0 0 var(--rosa);
     }
-    .arco img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: 50% 30%;
-      border-radius: 50% 50% 18px 18px / 40% 40% 18px 18px;
-      background: #dfe3ea;
-    }
-    .cena-capa .titulo { color: var(--cobalto); }
-    .dica {
-      display: flex; align-items: center; gap: 6px;
-      margin-top: 16px;
-      font-size: 14px; font-weight: 600;
-      color: var(--cinza);
-    }
+    .arco img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; border-radius: 50%; background: #e9e9e9; }
+    .dica { display: flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--cinza); }
 
-    /* ---------- Texto em destaque (fundo azul) ---------- */
+    /* ---------- Texto em destaque ---------- */
     .cena-destaque {
-      background: var(--cobalto) url(/assets/brand/azulejo-escuro.svg) 0 0 / 72px;
-      color: var(--louca);
       justify-content: center;
       padding-bottom: calc(var(--base-segura) + 40px);
+      background:
+        radial-gradient(70% 45% at 10% 15%, rgba(37, 244, 238, .2), transparent 70%),
+        radial-gradient(70% 45% at 90% 90%, rgba(254, 44, 85, .24), transparent 70%),
+        var(--preto);
     }
     .selo-whats {
-      width: 68px; height: 68px;
+      width: 64px; height: 64px;
       display: grid; place-items: center;
-      border-radius: 20px;
-      background: var(--sol); color: var(--noite);
-      font-size: 38px;
-      margin-bottom: 22px;
-      box-shadow: 0 0 0 6px rgba(242, 245, 251, .14);
+      border-radius: 16px;
+      background: var(--branco); color: var(--preto);
+      font-size: 36px;
+      margin-bottom: 26px;
+      box-shadow: -4px -4px 0 var(--ciano), 4px 4px 0 var(--rosa);
     }
     .btn-principal {
       display: flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 58px;
+      min-height: 56px;
       margin-top: 26px;
       padding: 0 22px;
-      border-radius: 18px;
-      background: var(--sol); color: var(--noite);
+      border-radius: 8px;
+      background: var(--rosa); color: var(--branco);
       font-size: 18px; font-weight: 800;
       text-decoration: none;
-      box-shadow: 0 14px 30px -12px rgba(13, 20, 51, .7);
     }
     .btn-principal .icone { font-size: 24px; }
 
     /* ---------- Lives ---------- */
-    .plataformas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .plataformas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .plataforma {
       display: inline-flex; align-items: center; gap: 8px;
-      min-height: 46px;
-      padding: 0 15px;
-      border-radius: 14px;
-      background: rgba(242, 245, 251, .14);
-      border: 1px solid rgba(242, 245, 251, .3);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
+      min-height: 46px; padding: 0 15px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .22);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
       font-size: 15.5px; font-weight: 700;
       text-decoration: none;
     }
     .plataforma .icone { font-size: 19px; }
-    .plataforma:hover { background: rgba(242, 245, 251, .24); }
-
-    /* ---------- Tela final: todos os links ---------- */
-    .cena-links {
-      background: var(--louca);
-      color: var(--noite);
-      justify-content: flex-start;
-      padding-top: 0;
-      padding-bottom: calc(var(--base-segura) + 24px);
-    }
-    .faixa {
-      flex: none;
-      height: calc(var(--topo-seguro) + 122px);
-      margin: 0 -22px;
-      background: var(--cobalto) url(/assets/brand/azulejo-escuro.svg) 0 0 / 56px;
-    }
-    .links-cabeca { display: flex; align-items: flex-end; gap: 14px; margin-top: -36px; }
-    .links-cabeca img {
-      width: 78px; height: 78px;
-      border-radius: 20px;
-      box-shadow: 0 0 0 5px var(--louca);
-    }
-    .cena-links .titulo-2 { color: var(--cobalto); font-size: clamp(2rem, 10.5cqw, 3.4rem); }
-    .cena-links .texto { color: var(--cinza); margin-top: 10px; }
-    .lista { list-style: none; padding: 0; margin-top: 18px; }
-    .lista a { text-decoration: none; display: flex; align-items: center; gap: 14px; }
-    .lista b { display: block; font-size: 17px; font-weight: 700; line-height: 1.25; }
-    .lista small { display: block; font-size: 14.5px; color: var(--cinza); }
-    .lista .ico {
-      width: 44px; height: 44px;
-      display: grid; place-items: center;
-      border-radius: 12px;
-      background: var(--cobalto); color: var(--louca);
-      font-size: 21px;
-    }
-    .lista .destaque a {
-      padding: 14px;
-      border-radius: 18px;
-      background: var(--sol);
-      margin-bottom: 6px;
-    }
-    .lista .destaque .ico { background: var(--noite); color: var(--sol); font-size: 24px; }
-    .lista .destaque small { color: rgba(13, 20, 51, .75); }
-    .lista .linha a { padding: 13px 6px; border-bottom: 1px solid rgba(13, 20, 51, .1); }
-    .lista .linha a:hover { background: rgba(37, 65, 178, .06); }
-    .botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .btn {
-      flex: 1 1 120px;
-      min-height: 50px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 0 14px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(13, 20, 51, .16);
-      background: #fff; color: var(--noite);
-      font-size: 15px; font-weight: 700;
-      cursor: pointer;
-    }
-    .btn .icone { font-size: 18px; }
-    .btn:hover { border-color: var(--cobalto); }
-    .rodape { margin-top: 22px; font-size: 13px; color: var(--cinza); }
-
-
-    /* ---------- Agenda das lives ---------- */
+    .plataforma:hover { background: rgba(255, 255, 255, .22); }
     .agenda {
-      margin-top: 16px;
-      padding: 12px 14px;
-      max-width: 330px;
-      border-radius: 16px;
-      background: rgba(13, 20, 51, .5);
-      border: 1px solid rgba(242, 245, 251, .22);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
+      margin-top: 16px; padding: 12px 14px; max-width: 330px;
+      border-radius: 10px;
+      background: rgba(22, 24, 35, .78);
+      border: 1px solid rgba(255, 255, 255, .14);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     }
-    .status { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--sol); }
+    .status { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ciano); }
     .status i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex: none; }
-    .status.ao-vivo { color: #FF8A78; }
-    .status.ao-vivo i { background: var(--brasa); box-shadow: 0 0 0 4px rgba(240, 68, 46, .3); }
+    .status.ao-vivo { color: var(--rosa); }
+    .status.ao-vivo i { box-shadow: 0 0 0 4px rgba(254, 44, 85, .3); }
     .agenda b { display: block; margin-top: 4px; font-size: 17px; font-weight: 800; }
-    .agenda small { display: block; font-size: 13px; opacity: .75; }
+    .agenda small { display: block; font-size: 13px; color: var(--cinza); }
 
     /* ---------- Produto (link de afiliado) ---------- */
-    .cena-produto {
-      background: var(--louca);
-      color: var(--noite);
-      justify-content: flex-start;
-      padding-bottom: calc(var(--base-segura) + 26px);
-    }
+    .cena-produto { justify-content: flex-start; padding-bottom: calc(var(--base-segura) + 26px); }
     .selo-publi {
       align-self: flex-start;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--noite); color: var(--louca);
+      padding: 4px 10px; border-radius: 4px;
+      background: var(--branco); color: var(--preto);
       font-size: 13px; font-weight: 700;
     }
     .produto-foto {
-      position: relative;
-      flex: 1;
-      min-height: 150px;
+      position: relative; flex: 1; min-height: 150px;
       margin: 14px 0 18px;
-      border-radius: 24px;
+      border-radius: 12px;
       background: #fff;
-      box-shadow: 0 0 0 1px rgba(13, 20, 51, .06), 0 24px 40px -26px rgba(37, 65, 178, .55);
     }
-    .produto-foto img {
-      position: absolute;
-      inset: 14px;
-      width: calc(100% - 28px);
-      height: calc(100% - 28px);
-      object-fit: contain;
-      border-radius: 14px;
-    }
-    .produto-foto .loja {
-      position: absolute; inset: 0;
-      display: grid; place-items: center;
-      font-family: var(--display); font-stretch: 62%; font-weight: 850;
-      font-size: 2.4rem; color: var(--cobalto);
-    }
-    .cena-produto .titulo-2 { color: var(--cobalto); font-size: clamp(1.9rem, 9.5cqw, 3.4rem); }
+    .produto-foto img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; border-radius: 8px; }
+    .produto-foto .loja { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-stretch: 75%; font-size: 2.4rem; color: var(--preto); }
+    .cena-produto .titulo-2 { font-size: clamp(1.9rem, 9.5cqw, 3.4rem); }
     .cena-produto .texto { margin-top: 10px; }
     .cena-produto .btn-principal { margin-top: 18px; }
     .aviso-afiliado { margin-top: 10px; font-size: 12.5px; line-height: 1.4; color: var(--cinza); }
 
-    /* Tela de links: agenda, contato e indicações */
-    .agenda-links { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14.5px; font-weight: 700; color: var(--cobalto); }
-    .agenda-links i { width: 8px; height: 8px; border-radius: 50%; background: var(--cobalto); flex: none; }
-    .agenda-links.ao-vivo { color: var(--brasa); }
-    .agenda-links.ao-vivo i { background: var(--brasa); }
-    .secao { margin-top: 26px; font-size: 15px; font-weight: 800; }
-    .lista .produto .ico { background: #fff; border: 1px solid rgba(13, 20, 51, .1); overflow: hidden; }
+    /* ---------- Tela final: todos os links (como um perfil) ---------- */
+    .cena-links { justify-content: flex-start; padding-top: calc(var(--topo-seguro) + 84px); padding-bottom: calc(var(--base-segura) + 24px); }
+    .links-cabeca { text-align: center; }
+    .links-cabeca img {
+      width: 96px; height: 96px; margin: 0 auto;
+      border-radius: 50%; object-fit: cover; background: #e9e9e9;
+      box-shadow: -4px -3px 0 var(--ciano), 4px 3px 0 var(--rosa);
+    }
+    .cena-links .titulo-2 { font-size: clamp(2rem, 10.5cqw, 3.2rem); text-align: center; margin-top: 16px; }
+    .arroba-links { text-align: center; margin-top: 6px; color: var(--cinza); font-weight: 600; }
+    .agenda-links { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; font-size: 14.5px; font-weight: 700; color: var(--ciano); }
+    .agenda-links i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+    .agenda-links.ao-vivo { color: var(--rosa); }
+    .lista { list-style: none; padding: 0; margin-top: 18px; display: grid; gap: 8px; }
+    .lista a { text-decoration: none; display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 10px; background: var(--tinta); }
+    .lista a:hover { background: #22253A; }
+    .lista b { display: block; font-size: 16.5px; font-weight: 700; line-height: 1.25; }
+    .lista small { display: block; font-size: 14px; color: var(--cinza); }
+    .lista .ico { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 8px; background: rgba(255, 255, 255, .08); font-size: 21px; flex: none; }
+    .lista .destaque a { background: var(--rosa); }
+    .lista .destaque a:hover { background: #E8254B; }
+    .lista .destaque .ico { background: rgba(0, 0, 0, .18); font-size: 24px; }
+    .lista .destaque small { color: rgba(255, 255, 255, .85); }
+    .lista .produto .ico { background: #fff; overflow: hidden; }
     .lista .produto .ico img { width: 100%; height: 100%; object-fit: cover; }
+    .secao { margin-top: 26px; font-size: 15px; font-weight: 800; }
     .cena-links .aviso-afiliado { margin-top: 12px; }
+    .botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn {
+      flex: 1 1 120px; min-height: 48px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--linha);
+      background: var(--tinta); color: var(--branco);
+      font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .btn .icone { font-size: 18px; }
+    .btn:hover { border-color: rgba(255, 255, 255, .4); }
+    .rodape { margin-top: 22px; font-size: 13px; color: var(--cinza); text-align: center; }
 
     .aviso {
-      position: absolute;
-      left: 50%; bottom: calc(var(--base-segura) + 96px);
-      z-index: 8;
+      position: absolute; left: 50%; bottom: calc(var(--base-segura) + 96px); z-index: 8;
       transform: translate(-50%, 12px);
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: var(--noite); color: var(--louca);
+      padding: 10px 16px; border-radius: 8px;
+      background: var(--branco); color: var(--preto);
       font-size: 14.5px; font-weight: 600;
       opacity: 0; pointer-events: none;
       transition: opacity .2s, transform .2s;
-      max-width: calc(100% - 32px);
-      text-align: center;
+      max-width: calc(100% - 32px); text-align: center;
     }
     .aviso.mostrar { opacity: 1; transform: translate(-50%, 0); }
-
     .nav-lado { display: none; }
 
     /* ---------- Modo story (com JavaScript) ---------- */
     .js body { overflow: hidden; }
     .js .story {
-      width: 100vw;
-      max-width: none;
-      height: 100vh;
-      height: 100dvh;
+      width: 100vw; max-width: none;
+      height: 100vh; height: 100dvh;
       container-type: size;
       touch-action: manipulation;
-      -webkit-user-select: none;
-      user-select: none;
+      -webkit-user-select: none; user-select: none;
       -webkit-touch-callout: none;
     }
     .js .cena {
-      position: absolute;
-      inset: 0;
-      min-height: 0;
-      opacity: 0;
-      visibility: hidden;
+      position: absolute; inset: 0; min-height: 0;
+      opacity: 0; visibility: hidden;
       transition: opacity .35s ease, visibility 0s linear .35s;
     }
     .js .cena.ativa { opacity: 1; visibility: visible; transition: opacity .35s ease; }
     .js .cena-links { overflow-y: auto; overscroll-behavior: contain; -webkit-user-select: text; user-select: text; }
     .js .cta-fixo { position: absolute; transition: opacity .25s, transform .25s, visibility 0s; }
     .js .story[data-cta="off"] .cta-fixo {
-      opacity: 0; visibility: hidden;
-      transform: translateY(14px);
+      opacity: 0; visibility: hidden; transform: translateY(14px);
       transition: opacity .2s, transform .2s, visibility 0s linear .2s;
     }
     .js .story.interagiu .dica { visibility: hidden; }
@@ -508,27 +387,21 @@ layout: null
     html:not(.js) .barras, html:not(.js) .acoes, html:not(.js) .dica { display: none; }
     html:not(.js) .story { margin: 0 auto; }
 
-    /* Computador e tablet: o story vira um "celular" no meio do azulejo */
+    /* Computador e tablet: o story vira um "celular" no meio da tela */
     @media (min-width: 600px) and (min-height: 560px) {
       .js .story {
-        height: min(92vh, 900px);
-        height: min(92svh, 900px);
-        width: calc(min(92vh, 900px) * 9 / 16);
-        width: calc(min(92svh, 900px) * 9 / 16);
-        border-radius: 26px;
-        box-shadow: 0 50px 100px -40px rgba(37, 65, 178, .6), 0 0 0 1px rgba(13, 20, 51, .06);
+        height: min(92vh, 900px); height: min(92svh, 900px);
+        width: calc(min(92vh, 900px) * 9 / 16); width: calc(min(92svh, 900px) * 9 / 16);
+        border-radius: 18px;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), -10px -8px 60px -20px rgba(37, 244, 238, .35), 10px 8px 60px -20px rgba(254, 44, 85, .4);
       }
       .js .nav-lado {
-        position: absolute;
-        top: 50%;
+        position: absolute; top: 50%;
         display: grid; place-items: center;
-        width: 52px; height: 52px;
-        border-radius: 50%;
-        border: 0;
-        background: #fff; color: var(--cobalto);
-        font-size: 24px;
-        box-shadow: 0 10px 30px -12px rgba(13, 20, 51, .4);
-        cursor: pointer;
+        width: 52px; height: 52px; border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, .16);
+        background: var(--tinta); color: var(--branco);
+        font-size: 24px; cursor: pointer;
         transform: translateY(-50%);
       }
       .js .nav-lado:disabled { opacity: 0; pointer-events: none; }
@@ -538,7 +411,7 @@ layout: null
     @media (prefers-reduced-motion: reduce) {
       .js .cena, .js .cena.ativa, .js .cta-fixo, .aviso { transition: none; }
     }
-    </style>
+  </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -570,7 +443,7 @@ layout: null
         <div class="topo">
           <ol class="barras" aria-hidden="true"></ol>
           <div class="perfil">
-            <img src="/assets/brand/logo.svg" alt="" width="36" height="36">
+            <img src="{{ cfg.avatar | default: '/assets/img/avatar.webp' | escape }}" alt="" width="36" height="36">
             <div>
               <b>{{ cfg.nome | escape }}</b>
               <span>Site oficial</span>
@@ -593,7 +466,6 @@ layout: null
         <!-- Sem JavaScript, quem chega vê pelo menos a lista de links -->
         <noscript>
           <section class="cena cena-links">
-            <div class="faixa"></div>
             <h1 class="titulo titulo-2" style="margin-top:22px">{{ cfg.nome | escape }}</h1>
             <p class="texto">{{ cfg.frase | escape }}</p>
             <ul class="lista">
@@ -612,7 +484,7 @@ layout: null
         {%- assign f_link = f.link | default: redes.whatsapp -%}
         {%- if f_link and f_link != "" %}
         <a class="cta-fixo" href="{{ f_link | escape }}" target="_blank" rel="noopener" data-umami-event="faixa" data-umami-event-local="fixo">
-          <img class="rosto" src="{{ f.foto | default: '/assets/img/avatar.webp' | escape }}" alt="" width="48" height="48">
+          <img class="rosto" src="{{ f.foto | default: cfg.avatar | default: '/assets/img/avatar.webp' | escape }}" alt="" width="52" height="52">
           <span class="textos">
             <b>{{ f.titulo | default: 'Meu WhatsApp' | escape }}</b>
             <small>{{ f.texto | default: 'Avisos de live em primeira mão' | escape }}</small>
@@ -730,7 +602,7 @@ layout: null
     function cenaCapa() {
       const foto = imagem(cfg.foto);
       return {
-        id: 'inicio', classe: 'cena-capa', tema: 'claro', dur: 6, rotulo: 'Início',
+        id: 'inicio', classe: 'cena-capa', tema: 'escuro', dur: 6, rotulo: 'Início',
         html: `
           <div class="arco-area"><div class="arco">${foto ? `<img src="${esc(foto)}" alt="Foto de ${esc(nome)}" fetchpriority="high">` : ''}</div></div>
           <h1 class="titulo">${esc(nome)}</h1>
@@ -796,7 +668,7 @@ layout: null
       const foto = imagem(s.foto);
       const apelido = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(String(s.apelido ?? '')) ? s.apelido : '';
       return {
-        id: apelido ? 'p-' + apelido : 'produto-' + n, classe: 'cena-produto', tema: 'claro', dur: 9,
+        id: apelido ? 'p-' + apelido : 'produto-' + n, classe: 'cena-produto', tema: 'escuro', dur: 9,
         semCta: true, rotulo: s.nome,
         html: `
           <p class="selo-publi">Publicidade</p>
@@ -834,10 +706,9 @@ layout: null
       return {
         id: 'links', classe: 'cena-links', tema: 'escuro', dur: 0, final: true, semCta: true, rotulo: 'Todos os links',
         html: `
-          <div class="faixa"></div>
-          <div class="links-cabeca"><img src="/assets/brand/logo.svg" alt="" width="78" height="78"></div>
-          <h2 class="titulo titulo-2" style="margin-top:14px">${esc(nome)}</h2>
-          <p class="texto">Escolhe onde me acompanhar.</p>
+          <div class="links-cabeca"><img src="${esc(imagem(cfg.avatar) || '/assets/img/avatar.webp')}" alt="Foto de ${esc(nome)}" width="96" height="96"></div>
+          <h2 class="titulo titulo-2">${esc(nome)}</h2>
+          ${temTexto(cfg.arroba) ? `<p class="arroba-links">${esc(cfg.arroba)}</p>` : ''}
           ${ag ? `<p class="agenda-links${ag.aoVivo ? ' ao-vivo' : ''}"><i></i>Lives: ${esc(ag.resumo.charAt(0).toLowerCase() + ag.resumo.slice(1))}</p>` : ''}
           <ul class="lista">
             ${whats ? `<li class="destaque"><a href="${esc(whats)}" ${fora} ${evento('whatsapp', 'links')}>
