@@ -1,0 +1,86 @@
+{%- assign cfg = site.data.config -%}
+{%- assign s = site.data.servicos[page.servico] -%}
+{%- assign num = site.data.servicos.whatsapp -%}
+{%- capture zap -%}{%- if num and num != "" -%}https://wa.me/{{ num }}?text={{ s.mensagem | url_encode | replace: '+', '%20' }}{%- else -%}#{%- endif -%}{%- endcapture -%}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ page.titulo | escape }}</title>
+  <meta name="description" content="{{ page.descricao | escape }}">
+  <link rel="canonical" href="https://tonypinheiro.com{{ page.url | replace: 'index.html', '' }}">
+  <meta name="theme-color" content="#0b3f66">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="{{ page.titulo | escape }}">
+  <meta property="og:description" content="{{ page.descricao | escape }}">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/brand/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/tiktok-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "TikTok Sans"; src: url(/assets/fonts/tiktok-sans.woff2) format("woff2"); font-weight: 300 900; font-stretch: 75% 150%; font-display: swap; }
+    :root { --azul: #0b3f66; --azul-claro: #e8f1f8; --verde: #0f7a3d; --tinta: #14212b; --cinza: #51616d; --linha: #d5dfe6; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font: 17px/1.55 "TikTok Sans", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--tinta); background: #fff; padding-bottom: 92px; }
+    .cx { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--azul); color: #fff; padding: 36px 0 44px; }
+    .selo { font-weight: 600; color: #bcdcf3; }
+    h1 { font-size: clamp(2rem, 7.4vw, 3.4rem); line-height: 1.06; font-weight: 800; letter-spacing: -.015em; max-width: 17ch; margin: 10px 0 16px; text-wrap: balance; }
+    header p.t { font-size: 1.12rem; max-width: 44ch; color: #e3eef6; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 24px; border-radius: 8px; background: var(--verde); color: #fff; font-weight: 700; font-size: 1.06rem; text-decoration: none; text-align: center; }
+    .btn:hover { background: #0b6331; }
+    header .btn { margin-top: 26px; }
+    :focus-visible { outline: 3px solid #f2b705; outline-offset: 3px; }
+    .quem { display: flex; align-items: center; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--linha); }
+    .quem img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; flex: none; background: var(--azul-claro); }
+    .quem b { display: block; font-size: 1.15rem; }
+    .quem span { color: var(--cinza); }
+    section { padding: 38px 0 0; }
+    h2 { font-size: 1.6rem; line-height: 1.2; font-weight: 800; margin-bottom: 14px; }
+    dl { display: grid; gap: 0 40px; }
+    dl div { padding: 15px 0; border-top: 1px solid var(--linha); }
+    dt { font-weight: 700; font-size: 1.08rem; }
+    dd { color: var(--cinza); }
+    ol { padding-left: 1.3em; display: grid; gap: 10px; max-width: 60ch; }
+    ol li::marker { font-weight: 800; color: var(--azul); }
+    .area { margin-top: 38px; padding: 20px; background: var(--azul-claro); border-radius: 10px; }
+    footer { margin-top: 40px; padding: 20px 0; border-top: 1px solid var(--linha); color: var(--cinza); font-size: .92rem; }
+    .fixo { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--linha); }
+    .fixo .btn { width: 100%; }
+    @media (min-width: 760px) {
+      header { padding: 64px 0 72px; }
+      dl { grid-template-columns: 1fr 1fr; }
+      body { padding-bottom: 0; }
+      .fixo { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="cx">
+    <p class="selo">{{ s.selo }}</p>
+    <h1>{{ s.titulo }}</h1>
+    <p class="t">{{ s.texto }}</p>
+    <a class="btn" href="{{ zap }}" data-umami-event="whatsapp-{{ page.servico }}">{{ s.botao }}</a>
+  </div></header>
+  <main class="cx">
+    <div class="quem">
+      <img src="{{ cfg.avatar }}" alt="Foto de {{ s.nome }}" width="76" height="76">
+      <p><b>{{ s.nome }}</b><span>{{ s.sobre }}</span></p>
+    </div>
+    <section><h2>{{ s.lista_titulo }}</h2>
+      <dl>{% for i in s.lista %}<div><dt>{{ i.nome }}</dt><dd>{{ i.texto }}</dd></div>{% endfor %}</dl>
+    </section>
+    <section><h2>{{ s.passos_titulo }}</h2>
+      <ol>{% for p in s.passos %}<li>{{ p }}</li>{% endfor %}</ol>
+    </section>
+    <p class="area"><b>Onde atendo:</b> {{ s.area }}.</p>
+    <footer>{{ s.nome }}, São Luís, Maranhão. Seu contato é usado só para responder ao seu pedido.</footer>
+  </main>
+  <div class="fixo"><a class="btn" href="{{ zap }}" data-umami-event="whatsapp-{{ page.servico }}">{{ s.botao }}</a></div>
+  {%- if cfg.umami and cfg.umami != "" %}
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ cfg.umami }}"></script>
+  {%- endif %}
+</body>
+</html>

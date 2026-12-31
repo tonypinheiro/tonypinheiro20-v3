@@ -21,6 +21,10 @@ A capa e a tela final com todos os links são montadas automaticamente a partir 
 - `tonypinheiro.com/p/apelido` abre o link de afiliado de um produto (o apelido é definido no editor). Se o link da loja mudar, basta atualizar no editor: o link curto continua o mesmo.
 - Cada story também tem endereço próprio: `/#whatsapp`, `/#lives`, `/#links`, `/#p-apelido`.
 
+## Página de aulas
+
+`tonypinheiro.com/aulas` é uma página separada, sem ligação com os stories. Os textos e o número do WhatsApp ficam em `_data/servicos.yml` e o visual em `_layouts/servico.html`.
+
 ## Como está organizado
 
 ```

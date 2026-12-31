@@ -1,0 +1,53 @@
+# Páginas de serviço (/aulas e /moto). Um número só para as duas.
+# Formato: 55 + DDD + número, só dígitos. Ex.: 5598900000000
+whatsapp: "5598981545549"
+
+aulas:
+  selo: Aula na casa do aluno
+  titulo: Reforço escolar e aulas particulares em São Luís
+  texto: Aulas individuais, no ritmo do aluno e em cima do conteúdo da escola dele. Eu vou até a sua casa.
+  botao: Combinar uma aula no WhatsApp
+  mensagem: "Olá, professor Antonio! Vi seu site e quero saber sobre as aulas particulares. Série do aluno: "
+  nome: Prof. Antonio Pinheiro
+  sobre: Licenciado em Biologia e técnico em Informática.
+  lista_titulo: O que eu ensino
+  lista:
+    - nome: Reforço do 1º ao 5º ano
+      texto: Todas as matérias, tarefa de casa e revisão para prova.
+    - nome: Ciências do 6º ao 9º ano
+      texto: Explicação do conteúdo da escola, com exercícios.
+    - nome: Biologia para ensino médio e Enem
+      texto: Teoria direta e resolução de questões.
+    - nome: Informática básica
+      texto: Computador, internet, Word e Excel, do zero.
+  passos_titulo: Como funciona
+  passos:
+    - Você me chama no WhatsApp e diz a série e a dificuldade do aluno.
+    - Combinamos dia, horário, bairro e valor.
+    - Eu vou até a sua casa e começamos pelo que mais pesa na escola.
+  area: São Luís, São José de Ribamar, Paço do Lumiar e Raposa
+
+moto:
+  selo: Atendimento com hora marcada
+  titulo: Motorista particular e entregas de moto em São Luís
+  texto: Você combina direto comigo, sabe o valor antes de sair e fala sempre com a mesma pessoa.
+  botao: Pedir um valor no WhatsApp
+  mensagem: "Olá, Antonio! Vi seu site. Preciso de (corrida ou entrega). Saída: . Destino: . Horário: "
+  nome: Antonio Pinheiro
+  sobre: Moto com freio ABS.
+  lista_titulo: O que eu faço
+  lista:
+    - nome: Corrida agendada
+      texto: Trabalho, consulta, aula ou compromisso com hora marcada.
+    - nome: Trajeto fixo
+      texto: O mesmo caminho toda semana, com valor combinado.
+    - nome: Entrega de documentos e pequenos volumes
+      texto: Retiro em um endereço e entrego em outro.
+    - nome: Entregas para empresas
+      texto: Avulsas ou com dias fixos na semana.
+  passos_titulo: Como funciona
+  passos:
+    - Você manda no WhatsApp a saída, o destino e o horário.
+    - Eu respondo com o valor fechado.
+    - No horário combinado, eu faço o serviço e aviso quando terminar.
+  area: São Luís, São José de Ribamar, Paço do Lumiar e Raposa
